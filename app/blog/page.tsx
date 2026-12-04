@@ -72,11 +72,10 @@ export default function BlogIndex() {
             {posts.map((p) => (
               <li key={p.slug}>
                 <Link href={`/blog/${p.slug}`} className="group flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-blue-900/10">
-                  <span className="mb-3 inline-flex w-fit rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-700">{p.category}</span>
                   <h2 className="text-xl font-extrabold leading-snug tracking-tight text-slate-950 group-hover:text-blue-700">{p.title}</h2>
                   <p className="mt-3 flex-1 text-[15px] leading-relaxed text-slate-600">{p.description}</p>
                   <span className="mt-5 flex items-center justify-between text-sm text-slate-500">
-                    <time dateTime={p.published}>{fmt(p.published)}</time>
+                    <span className="flex flex-wrap gap-x-4"><span>{p.category}</span><time dateTime={p.published}>{fmt(p.published)}</time></span>
                     <span className="inline-flex items-center gap-1 font-semibold text-blue-700">Read <ArrowRight className="h-4 w-4" aria-hidden /></span>
                   </span>
                 </Link>

@@ -1,5 +1,6 @@
 // Blog articles (English). Inline links use [text](/path); **text** is bold.
 // Keep claims verifiable: no invented statistics, hedge anything platforms may change.
+import { AI_POSTS } from './blog-ai';
 
 export type BlogSection = {
   title: string;
@@ -29,6 +30,7 @@ export type BlogPost = {
 };
 
 export const BLOG_POSTS: BlogPost[] = [
+  ...AI_POSTS,
   {
     slug: 'can-ai-find-where-a-photo-was-taken',
     title: 'Can AI Find Where a Photo Was Taken? How AI Photo Geolocation Works',
@@ -39,7 +41,7 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-04',
     updated: '2026-12-04',
     answer:
-      'Often, yes. Modern AI models can estimate a photo’s location from visual clues such as signs, architecture, plants and road markings, sometimes down to the city or street. Separately, many photos carry exact GPS coordinates in their EXIF metadata, which anyone can read without AI. Removing metadata stops the second; only careful framing limits the first.',
+      'Often, yes. AI models can estimate a location from what is in the frame (signs, buildings, plants, road markings), sometimes down to the street. Separately, many photos carry exact GPS coordinates in their metadata, which anyone can read without any AI at all. Removing metadata fixes the second problem. Only what you choose to show in the picture fixes the first.',
     takeaways: [
       'There are two ways a photo gives away a location: hidden GPS metadata (exact) and visual clues (an estimate).',
       'AI chatbots and research models have become good at the visual estimate, but they still make confident mistakes.',
@@ -47,8 +49,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Before posting, check the background for house numbers, street signs, car plates and recognisable landmarks.',
     ],
     intro: [
-      'A few years ago, finding where a photo was taken meant reading its metadata or being a very good GeoGuessr player. Today you can paste an image into an AI chatbot and ask. That is useful when you are trying to identify an old family photo, and worrying when the photo shows your home.',
-      'This guide explains the two different ways location leaks from a photo, what AI can and can’t do, and the simple steps that actually protect you.',
+      'Paste a holiday photo into ChatGPT, ask where it was taken, and there is a fair chance it names the town. In April 2025 that turned into a viral game, and it unsettled people for a good reason: the same trick works on a photo of your street.',
+      'Location leaks from a photo in two quite different ways, and each needs a different fix. Below is how both work, where AI still gets it wrong, and what actually protects you.',
     ],
     sections: [
       {
@@ -64,9 +66,9 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         title: 'How AI estimates a location from the image',
         paragraphs: [
-          'Multimodal AI models are trained on enormous numbers of images, many of them public photos with known locations. They learn which combinations of features tend to appear where: a style of curb, a bus-stop design, a type of tree, the colour of number plates.',
+          'These models have seen huge numbers of photos, many of them with known locations, and they pick up which details go with which places: the shape of a kerb, a bus-stop design, a kind of tree, the colour of number plates.',
           'Given a new photo, the model weighs those clues and produces its best guess, often with an explanation (“the bollards and signage suggest France; the architecture looks like Lyon”). Research systems built specifically for this task, such as Stanford’s PIGEON project, have performed at the level of top human GeoGuessr players on street-level images.',
-          'General chatbots are not specialised geolocation systems, but they can reason about the same clues and are available to anyone.',
+          'ChatGPT, Gemini and the like aren’t built for geolocation, but they reason about the same clues, and anyone can use them for free.',
         ],
       },
       {
@@ -98,7 +100,7 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
     faqs: [
-      { q: 'Can ChatGPT or other AI chatbots tell where a photo was taken?', a: 'They can often make an educated guess from visual clues, and some can read metadata if you upload the original file. Accuracy depends heavily on how distinctive the scene is, and answers can be confidently wrong.' },
+      { q: 'Can ChatGPT or other AI chatbots tell where a photo was taken?', a: 'They can often make a good guess from what is visible. OpenAI and the other providers haven’t clearly documented whether their models use photo metadata, so assume the whole file reaches them. Accuracy depends on how distinctive the scene is, and answers can be confidently wrong. More in [what a photo gives away when you upload it to a chatbot](/blog/before-you-upload-a-photo-to-chatgpt).' },
       { q: 'Does removing EXIF data stop AI from finding the location?', a: 'It stops anyone reading exact GPS coordinates from the file. It does not hide what is visible in the image, so AI can still estimate the location from the scene.' },
       { q: 'Do Instagram and WhatsApp remove photo location?', a: 'Most large social platforms strip EXIF metadata when you upload, but the picture itself is still visible. Files sent by email, cloud links, AirDrop or as a “document” in messaging apps usually keep their metadata.' },
       { q: 'How accurate is the GPS data in a photo?', a: 'Usually within about 5–20 metres outdoors with a good signal. Indoors or between tall buildings it can be further off.' },
@@ -115,7 +117,7 @@ export const BLOG_POSTS: BlogPost[] = [
     published: '2026-12-04',
     updated: '2026-12-04',
     answer:
-      'Content Credentials are a signed record, based on the open C2PA standard, that can be embedded in an image file to show where it came from and how it was edited. Several AI tools add them, or an IPTC “digital source type”, to images they generate. They help when present, but they are easy to lose: screenshots, many uploads and metadata removers strip them, so a missing label never proves an image is real.',
+      'Content Credentials are a signed record, built on the open C2PA standard, that sits inside an image file and says where it came from and how it was edited. Several AI tools add one, or an IPTC “digital source type”, to what they generate. When it is there, it is useful. But screenshots, most social uploads and metadata removers strip it, so an image without one could still be AI-made.',
     takeaways: [
       'C2PA is an open standard for attaching a tamper-evident origin record to media files; Content Credentials is its user-facing name.',
       'Some generators, including OpenAI’s and Adobe Firefly, attach Content Credentials to images they create.',
@@ -123,8 +125,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Metadata is fragile. Absence of a label is not evidence that an image is authentic.',
     ],
     intro: [
-      'As AI-generated images become harder to tell apart from photos, the industry has been working on a simple idea: let the file itself say where it came from. That record lives in the image’s metadata, the same hidden layer that holds camera settings and GPS location.',
-      'Here is what that label is, who uses it, how to check it, and its very real limits.',
+      'Telling an AI image from a photo by eye gets harder every year. So the industry is trying something else: have the file carry its own history, written by the app that made it and signed so nobody can quietly change it.',
+      'That history is called Content Credentials. It lives in the same hidden layer as camera settings and GPS. Here is what it records, who adds it, how to read it, and why you shouldn’t lean on it too hard.',
     ],
     sections: [
       {
@@ -140,7 +142,7 @@ export const BLOG_POSTS: BlogPost[] = [
           'OpenAI has added C2PA metadata to images generated with its image models.',
           'Adobe Firefly attaches Content Credentials to images it generates.',
           'Some camera makers and phone makers have started signing photos at capture, so a genuine photo can carry its own proof of origin.',
-          'Google also uses SynthID, an invisible watermark in the pixels rather than in metadata, for images from its own models.',
+          'Google uses SynthID, an invisible watermark in the pixels rather than in metadata. Its SynthID Detector opened to the public in October 2026 and also recognises watermarks from partners such as OpenAI and NVIDIA.',
         ],
         paragraphs: [
           'Policies change quickly, so check each tool’s current documentation if you rely on a specific label.',
@@ -165,7 +167,7 @@ export const BLOG_POSTS: BlogPost[] = [
         title: 'Why missing metadata proves nothing',
         paragraphs: [
           'Metadata is easy to lose. Taking a screenshot creates a new file without it. Many social platforms strip metadata on upload. Converting or compressing an image in many tools drops it. Metadata removers, including ours, are designed to delete hidden data, and can remove provenance records along with GPS and camera details.',
-          'So an image with Content Credentials tells you something useful about its origin. An image without them tells you almost nothing: it may be AI-made with the label stripped, or a real photo that was simply re-saved.',
+          'So an image with Content Credentials tells you something useful about its origin. An image without them tells you almost nothing: it may be AI-made with the label stripped, or a real photo that was simply re-saved. For the other checks worth running, see [how to tell if a photo is AI-generated](/blog/how-to-tell-if-a-photo-is-ai-generated).',
         ],
       },
       {
@@ -203,8 +205,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'For batches, or to also remove camera and date details, use an EXIF remover.',
     ],
     intro: [
-      'Photos you take on your phone usually carry the exact place they were taken. That is handy in your own gallery, and a risk when you sell something online from home, share a photo of your kids’ school, or send pictures to someone you don’t know well.',
-      'Here is how to remove it on each platform, how to stop it being added, and how to check it’s really gone.',
+      'Selling a sofa online? The photo you took in your living room very likely has your home’s coordinates inside it, accurate to a few metres. Phones add location by default, and most people never notice, because the gallery only shows it as a small map.',
+      'Removing it takes a few taps on either platform. Below are the exact steps, how to stop it being added in the first place, and how to check it’s gone.',
     ],
     sections: [
       {
@@ -291,8 +293,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Need the location back? Add it with a geotagging tool after converting.',
     ],
     intro: [
-      'iPhones save photos as HEIC by default. When you convert them to JPG to open on Windows, upload to a website or send to someone, a fair question is what happens to the hidden data inside: the location, the date and the camera details.',
-      'The short answer is that it depends on the tool, and the difference is worth knowing whether you want to keep that data or get rid of it.',
+      'Your iPhone saves photos as HEIC, and sooner or later something refuses to open one: a Windows laptop, a job portal, a relative’s old tablet. So you convert to JPG. What few people think about is the hidden data that comes along: where the photo was taken, when, and on which phone.',
+      'Whether that data survives depends entirely on the tool. Sometimes losing it is exactly what you want, and sometimes it isn’t.',
     ],
     sections: [
       {
@@ -362,8 +364,8 @@ export const BLOG_POSTS: BlogPost[] = [
       'Some portals also set a minimum size, so a file can be rejected for being too small.',
     ],
     intro: [
-      'Online application forms for exams, jobs, visas and government services often ask for a passport-style photo and a signature under a strict size, such as 20KB, 50KB or 100KB. A modern phone photo is often several megabytes, so it gets rejected straight away.',
-      'Here is how to get under the limit without ending up with a blurry, unusable image.',
+      'You have the form open, the photo ready, and the portal says “file size must not exceed 50KB”. Your phone photo is 3MB. Exam boards, job portals and visa sites all do this, and they rarely tell you how to fix it.',
+      'Getting under the limit is easy. Getting under it with a face that is still recognisable takes a little more care. This is the order that works.',
     ],
     sections: [
       {

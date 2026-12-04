@@ -83,7 +83,7 @@ export default async function Footer({ lang = 'en', messages }: { lang?: string;
                 <Link
                   href={l.code === 'en' ? '/' : `/${l.code}`}
                   hrefLang={l.code}
-                  className={`text-xs transition-colors ${l.code === lang ? 'text-white font-semibold' : 'text-slate-500 hover:text-white'}`}
+                  className={`text-xs transition-colors ${l.code === lang ? 'text-white font-semibold' : 'text-slate-400 hover:text-white'}`}
                 >
                   {l.name}
                 </Link>

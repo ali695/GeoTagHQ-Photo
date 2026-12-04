@@ -18,6 +18,8 @@
   --color-pin-2: #1d4ed8;
   --color-water: #dbeafe;
   --color-moss: #059669;
+  /* Field edges: 3.2:1 on white, so inputs read as inputs (WCAG 1.4.11). */
+  --color-field: #8492a6;
 
 }
 
@@ -46,6 +48,15 @@ body { background-color: #ffffff; color: #0f172a; }
   background-image: linear-gradient(to bottom, var(--color-rule) 1px, transparent 1px);
   background-size: 100% 32px;
 }
+
+html, body { overflow-x: clip; }
+
+/* Text fields and selects get a visible edge; focus styles still win. */
+:is(input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], [type=hidden], [type=submit], [type=button]), select, textarea):not(:focus) {
+  border-color: var(--color-field);
+}
+
+.leaflet-container .leaflet-control-attribution a { color: var(--color-pin-2); }
 
 html {
   scroll-behavior: smooth;

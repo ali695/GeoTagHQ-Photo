@@ -164,20 +164,20 @@ export default function ExtractImagesSection({ onImport, messages }: ExtractImag
         {m.extractPhotosHeader || 'Extract Photos from URL'}
       </h3>
       
-      <div className="flex gap-2 mb-2">
+      <div className="mb-2 flex flex-col gap-2 sm:flex-row">
         <input
           ref={inputRef}
           type="url"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder={m.extractPhotosPlaceholder || "Paste a webpage URL or a direct image URL"}
-          className="flex-1 px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="min-w-0 flex-1 px-3 py-2 border border-slate-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
           onKeyDown={(e) => e.key === 'Enter' && handleExtract()}
         />
         <button
           onClick={handleExtract}
           disabled={isLoading || !url}
-          className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-colors font-medium shrink-0"
+          className="shrink-0 justify-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-colors font-medium shrink-0"
         >
           {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImageIcon className="h-4 w-4" />}
           {m.extractPhotosBtn || 'Extract'}

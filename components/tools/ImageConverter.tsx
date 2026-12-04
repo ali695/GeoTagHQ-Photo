@@ -238,7 +238,7 @@ export default function ImageConverter({
           type="button"
           disabled={!pending || busy}
           onClick={convertAll}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 font-bold text-white shadow-lg shadow-blue-600/25 transition-all hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 font-bold text-white shadow-lg shadow-blue-600/25 transition-shadow hover:shadow-xl disabled:cursor-not-allowed disabled:bg-none disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none"
         >
           {busy ? <><Loader2 className="w-5 h-5 animate-spin" aria-hidden /> {t('converting')}</> : <>{t('convertBtn', { fmt: to === 'webp' ? 'WebP' : to.toUpperCase() })}</>}
         </button>

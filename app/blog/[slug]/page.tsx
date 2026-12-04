@@ -99,21 +99,19 @@ export default async function BlogPostPage({ params }: Props) {
               <span className="mx-2 text-slate-600" aria-hidden>/</span>
               <Link href="/blog" className="hover:text-white">Blog</Link>
             </nav>
-            <span className="mb-4 inline-flex rounded-full bg-white/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-blue-200 ring-1 ring-white/15">{p.category}</span>
             <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl md:text-[2.75rem]">{p.title}</h1>
-            <p className="mt-6 text-sm text-slate-400">
-              By <Link href="/about" className="font-semibold text-slate-200 hover:text-white">{FOUNDER.name}</Link>, SEO Specialist
-              <span className="mx-2" aria-hidden>·</span>
+            <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 text-sm text-slate-300">
+              <span>By <Link href="/about" className="font-semibold text-white hover:underline">{FOUNDER.name}</Link>, SEO specialist</span>
+              <span>{p.category}</span>
               <time dateTime={p.updated}>Updated {fmt(p.updated)}</time>
-              <span className="mx-2" aria-hidden>·</span>
-              {minutes} min read
+              <span>{minutes} min read</span>
             </p>
           </div>
         </section>
 
         <article className="relative z-10 mx-auto -mt-12 max-w-3xl px-4 pb-16 sm:px-6">
           <div className="rounded-3xl border border-blue-100 bg-white p-6 shadow-xl shadow-slate-900/5 md:p-8">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-700">Quick answer</p>
+            <p className="text-sm font-semibold text-blue-700">Quick answer</p>
             <p className="mt-3 text-lg leading-relaxed text-slate-800"><RichText text={p.answer} /></p>
             <ul className="mt-5 space-y-2 border-t border-slate-100 pt-5">
               {p.takeaways.map((t) => (
@@ -162,7 +160,7 @@ export default async function BlogPostPage({ params }: Props) {
 
           {tools.length > 0 && (
             <aside className="mt-14 rounded-3xl bg-slate-950 p-6 text-white md:p-8">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-200">Free tools for this</p>
+              <p className="text-sm font-semibold text-blue-200">Free tools for this</p>
               <ul className="mt-4 grid gap-3 sm:grid-cols-3">
                 {tools.map((t) => (
                   <li key={t.id}>
@@ -204,8 +202,8 @@ export default async function BlogPostPage({ params }: Props) {
               {more.map((x) => (
                 <li key={x.slug}>
                   <Link href={`/blog/${x.slug}`} className="block h-full rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-200">
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-700">{x.category}</span>
-                    <span className="mt-2 block font-bold leading-snug text-slate-900">{x.title}</span>
+                    <span className="block font-bold leading-snug text-slate-900">{x.title}</span>
+                    <span className="mt-2 block text-sm text-slate-500">{x.category}</span>
                   </Link>
                 </li>
               ))}

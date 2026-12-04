@@ -284,7 +284,7 @@ export default function Home() {
 
         {/* ───────── Formats marquee ───────── */}
         <section className="py-12" aria-label="Supported formats and devices">
-          <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-400">Works with the formats and devices you already use</p>
+          <p className="mb-5 text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">Works with the formats and devices you already use</p>
           <div className="mask-fade-x overflow-hidden">
             <ul className="animate-marquee flex w-max gap-3">
               {[...FORMATS, ...FORMATS].map((f, i) => (
@@ -488,7 +488,7 @@ export default function Home() {
                 <caption className="sr-only">Image format converters: rows are the format you have, columns the format you get</caption>
                 <thead>
                   <tr className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white">
-                    <th scope="col" className="px-4 py-3.5 text-start text-xs font-semibold uppercase tracking-wider text-blue-100">From ↓ / To →</th>
+                    <th scope="col" className="px-4 py-3.5 text-start text-xs font-semibold uppercase tracking-wider text-white">From ↓ / To →</th>
                     {MATRIX_TO.map((t) => (
                       <th key={t} scope="col" className="px-4 py-3.5 text-center text-sm font-bold">{FORMAT_LABEL[t]}</th>
                     ))}

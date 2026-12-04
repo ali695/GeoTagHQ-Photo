@@ -63,7 +63,7 @@ export default function HomeVisual() {
 
           {/* side panel */}
           <div className="hidden flex-col gap-2 border-s border-slate-200 p-3 sm:flex">
-            <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">3 photos</p>
+            <p className="px-1 text-[10px] font-bold uppercase tracking-wider text-slate-500">3 photos</p>
             {PHOTOS.map((p) => (
               <div key={p.name} className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-2">
                 <span className="h-9 w-9 shrink-0 rounded-lg" style={{ background: `linear-gradient(135deg, ${p.from}, ${p.to})` }} />
@@ -79,7 +79,7 @@ export default function HomeVisual() {
             <div className="mt-1 grid grid-cols-2 gap-1.5">
               {[['Lat', '30.26849'], ['Lng', '−97.74307']].map(([k, v]) => (
                 <span key={k} className="rounded-lg bg-slate-50 px-2 py-1.5 ring-1 ring-slate-200">
-                  <span className="block text-[9px] font-bold uppercase text-slate-400">{k}</span>
+                  <span className="block text-[9px] font-bold uppercase text-slate-500">{k}</span>
                   <span className="block font-mono text-[11px] text-slate-800">{v}</span>
                 </span>
               ))}

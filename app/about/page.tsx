@@ -203,7 +203,7 @@ export default function About() {
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white"><ShieldCheck className="h-5 w-5" aria-hidden /></span>
                   <span className="text-sm font-bold text-slate-900">Privacy first <CheckCircle2 className="inline h-3.5 w-3.5 text-emerald-600" aria-hidden /></span>
                 </div>
-                <div className="animate-float-slow absolute -start-5 bottom-10 hidden items-center gap-2.5 rounded-2xl border border-white/70 bg-white/95 py-2 pe-4 ps-2 shadow-2xl shadow-slate-900/25 [animation-delay:1.3s] md:flex">
+                <div className="animate-float-slow absolute -start-5 -bottom-14 hidden items-center gap-2.5 rounded-2xl border border-white/70 bg-white/95 py-2 pe-4 ps-2 shadow-2xl shadow-slate-900/25 [animation-delay:1.3s] md:flex">
                   <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 text-white"><Sparkles className="h-5 w-5" aria-hidden /></span>
                   <span className="text-sm font-bold text-slate-900">Extensions in the works</span>
                 </div>
