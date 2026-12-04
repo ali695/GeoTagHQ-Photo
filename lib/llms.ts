@@ -4,10 +4,12 @@ import { CATEGORY_LABEL, TOOLS, type ToolCategory } from '@/lib/tools';
 import { LANGUAGES } from '@/lib/constants';
 import { landingFor } from '@/lib/i18n';
 import { FOUNDER, SITE_URL } from '@/lib/site';
+import { BLOG_POSTS } from '@/lib/content/blog';
 
 const SERVER: Record<string, string> = {
   geotag: 'uses our server to write GPS (processed in memory, never stored)',
-  'image-compressor': 'runs in the browser for JPG and WebP; PNG compression uses our server (never stored)',
+  'tiff-to-jpg': 'TIFF is decoded on our server in most browsers (processed in memory, never stored)',
+  'tiff-to-png': 'TIFF is decoded on our server in most browsers (processed in memory, never stored)',
   'lat-long-finder': 'sends only the searched address to a geocoding service, never a photo',
   'ai-alt-text': 'sends the image to an AI model',
 };
@@ -36,7 +38,8 @@ export function llmsTxt(): string {
   return [
     INTRO,
     ...sections.filter(Boolean),
-    `## Languages\nEvery tool exists in each language at /{lang}/{tool}, for example ${url('/de/heic-to-jpg')}.\n${langs}`,
+    `## Languages\nThe main tools and converters exist in each language at /{lang}/{tool}, for example ${url('/de/heic-to-jpg')}.\n${langs}`,
+    `## Guides\n${BLOG_POSTS.map((p) => `- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.description}`).join('\n')}`,
     `## Optional\n- [Full tool documentation](${url('/llms-full.txt')}): steps, details and FAQs for every tool.\n- [Privacy policy](${url('/privacy-policy')})\n- [About](${url('/about')})\n- [Contact](${url('/contact')})`,
   ].join('\n\n') + '\n';
 }

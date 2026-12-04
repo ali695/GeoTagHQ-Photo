@@ -26,6 +26,7 @@ type PairCopy = {
   why: string[];
   whyTitle: string;
   extra?: { title: string; paragraphs: string[] };
+  more?: { title: string; paragraphs?: string[]; bullets?: string[] }[];
   faqs: { q: string; a: string }[];
 };
 
@@ -93,8 +94,8 @@ const PAIRS: Record<string, PairCopy> = {
   },
   'webp-png': {
     h1: 'WebP to PNG Converter',
-    metaTitle: 'WebP to PNG Converter – Keep Transparency, Free',
-    metaDescription: 'Convert WebP to PNG free and keep transparent backgrounds. Lossless output, batch up to 20 files, all in your browser with no upload.',
+    metaTitle: 'WebP to PNG Converter – Free, Lossless, Keeps Transparency',
+    metaDescription: 'Convert WebP to PNG free and keep transparent backgrounds. Lossless PNG output, up to 20 files at once, right in your browser with no upload or sign-up.',
     subtitle: 'Convert WebP images to PNG while keeping transparent backgrounds, ideal for logos, stickers and graphics.',
     whyTitle: 'Why convert WebP to PNG?',
     why: [
@@ -105,7 +106,26 @@ const PAIRS: Record<string, PairCopy> = {
     faqs: [
       { q: 'Will the transparent background be kept?', a: 'Yes. PNG supports transparency, so transparent areas in the WebP stay transparent.' },
       { q: 'Why is the PNG larger than the WebP?', a: 'PNG is lossless and less efficient than WebP. If file size matters more than transparency, convert WebP to JPG instead.' },
+      { q: 'How do I save a WebP image from a website as PNG?', a: 'Save the image as usual (it downloads as .webp), then drop it into the converter above and download the PNG. It takes a few seconds and works the same on Windows, Mac and phones.' },
+      { q: 'Can I convert an animated WebP to PNG?', a: 'Only the first frame is converted, because PNG is a still-image format. To keep the animation, convert it to GIF with a dedicated animation tool.' },
       { q: 'Is it private?', a: 'Yes. Files are converted in your browser and never uploaded.' },
+    ],
+    more: [
+      {
+        title: 'When WebP to PNG makes sense, and when it doesn’t',
+        bullets: [
+          'Convert to PNG when you need transparency and the app you are using does not accept WebP, which is still common in older editing software, presentation tools and print services.',
+          'Convert to PNG when you will edit the image again: lossless PNG avoids losing quality each time you save.',
+          'Choose WebP to JPG instead when you only need a photo that opens everywhere: the JPG will be much smaller than a PNG.',
+        ],
+      },
+      {
+        title: 'Other ways to convert WebP to PNG',
+        paragraphs: [
+          'On a Mac, open the WebP file in Preview, choose File › Export and pick PNG. On Windows 11, open it in Paint, choose Save as and pick PNG.',
+          'Both methods handle one file at a time. The converter on this page does up to 20 files at once, keeps transparency, and never uploads your images.',
+        ],
+      },
     ],
   },
   'jpg-webp': {
@@ -352,8 +372,8 @@ const PAIRS: Record<string, PairCopy> = {
   },
   'tiff-png': {
     h1: 'TIFF to PNG Converter',
-    metaTitle: 'TIFF to PNG Converter – Lossless, Free Online',
-    metaDescription: 'Convert TIFF and TIF files to lossless PNG free. Keep full quality and transparency in a format every browser can open. No sign-up.',
+    metaTitle: 'TIFF to PNG Converter – Convert TIF to PNG Free, Lossless',
+    metaDescription: 'Convert TIFF and TIF files to PNG free and lossless. Keep full quality and transparency in a format every browser and website accepts. No sign-up, nothing stored.',
     subtitle: 'Convert TIFF and TIF images to lossless PNG: full quality and transparency, in a format browsers and websites support.',
     whyTitle: 'Why convert TIFF to PNG?',
     why: [
@@ -372,6 +392,25 @@ const PAIRS: Record<string, PairCopy> = {
       { q: 'Is TIFF to PNG lossless?', a: 'Yes. Both are lossless, so no detail is lost.' },
       { q: 'Will the PNG be smaller than the TIFF?', a: 'Often, yes, especially for uncompressed TIFFs. Highly detailed photos can stay large because PNG is lossless; use TIFF to JPG if size matters more.' },
       { q: 'Are multi-page TIFFs supported?', a: 'The first page is converted.' },
+      { q: 'Is a TIF file the same as a TIFF?', a: 'Yes. .tif and .tiff are the same format; the three-letter extension dates from older systems that limited file names. Both convert the same way here.' },
+      { q: 'Does the PNG keep the same resolution?', a: 'Yes, the pixel dimensions stay exactly the same. The print DPI setting stored in some TIFFs may not carry over, so set it again in your print software if you need a specific DPI.' },
+    ],
+    more: [
+      {
+        title: 'TIFF to PNG or TIFF to JPG?',
+        bullets: [
+          'Choose PNG for scans of documents, drawings, diagrams and line art: text stays sharp and nothing is lost.',
+          'Choose PNG when the TIFF has a transparent background you want to keep.',
+          'Choose JPG for photographs when you need a small file for email or upload; a detailed photo saved as PNG can stay very large.',
+        ],
+      },
+      {
+        title: 'Other ways to convert TIFF to PNG',
+        paragraphs: [
+          'On a Mac, open the TIFF in Preview, choose File › Export and select PNG. On Windows, open it in Paint, choose Save as and pick PNG.',
+          'That works for a single file. Use the converter above when you have several TIFFs, or when you are on a phone or a computer without those apps.',
+        ],
+      },
     ],
   },
   'svg-jpg': {
@@ -450,6 +489,7 @@ export function converterLanding(from: Fmt, to: Fmt): Landing {
     sections: [
       { title: p.whyTitle, bullets: p.why },
       ...(p.extra ? [p.extra] : []),
+      ...(p.more || []),
     ],
     table: table(from, to),
     faqs: [...p.faqs, ...GENERIC_FAQS],

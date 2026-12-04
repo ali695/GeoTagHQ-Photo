@@ -3,6 +3,7 @@ import { LANGUAGES } from '@/lib/constants';
 import { TOOLS } from '@/lib/tools';
 import { TOOL_LANGS, pathFor, toolLangs } from '@/lib/i18n';
 import { SITE_URL } from '@/lib/site';
+import { BLOG_POSTS } from '@/lib/content/blog';
 
 // Only list URLs that return 200 and are canonical.
 // Update LAST_UPDATED when page content changes.
@@ -61,8 +62,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOOL_LANGS.map((l) => ({ url: `${baseUrl}/${l}`, lastModified: LAST_UPDATED, changeFrequency: 'weekly' as const, priority: 0.8, alternates: { languages: hubAlternates } })),
   ];
 
+  const blog: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/blog`, lastModified: new Date(BLOG_POSTS.map((p) => p.updated).sort().at(-1)!), changeFrequency: 'weekly', priority: 0.7 },
+    ...BLOG_POSTS.map((p) => ({ url: `${baseUrl}/blog/${p.slug}`, lastModified: new Date(p.updated), changeFrequency: 'monthly' as const, priority: 0.6 })),
+  ];
+
   return [
     ...hubs,
+    ...blog,
     ...toolPages,
     ...otherTools,
     ...staticPages,

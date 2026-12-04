@@ -147,6 +147,7 @@ export default async function Header({ lang = 'en', messages }: { lang?: string;
 
             <Link href={`${toolLink}#how-it-works`} className={navBtn}>{howItWorks}</Link>
             <Link href={faqHref} className={navBtn}>{faqLabel}</Link>
+            <Link href="/blog" className={navBtn}>Blog</Link>
           </nav>
 
           <div className="flex items-center gap-2">
@@ -195,6 +196,7 @@ export default async function Header({ lang = 'en', messages }: { lang?: string;
                   <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-100 pt-4">
                     <Link href={`${toolLink}#how-it-works`} className="rounded-xl bg-slate-50 px-4 py-3 text-center text-sm font-semibold text-slate-700">{howItWorks}</Link>
                     <Link href={faqHref} className="rounded-xl bg-slate-50 px-4 py-3 text-center text-sm font-semibold text-slate-700">{faqLabel}</Link>
+                    <Link href="/blog" className="rounded-xl bg-slate-50 px-4 py-3 text-center text-sm font-semibold text-slate-700">Blog</Link>
                   </div>
                   <Link href={`${toolLink}#tool`} className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3.5 font-bold text-white shadow-lg shadow-blue-600/25">
                     <MapPin className="h-4 w-4" aria-hidden /> {ui.cta}

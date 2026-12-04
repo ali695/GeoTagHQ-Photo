@@ -47,7 +47,7 @@ const PRINCIPLES = [
 const FAQS = [
   { q: 'Who built PinPixl?', a: `PinPixl is designed and developed by ${FOUNDER.name}, an SEO specialist. He builds tools, browser extensions and other projects that make SEO work faster and more accurate, and PinPixl is one of them.` },
   { q: 'Is PinPixl really free?', a: 'Yes. Every tool is free with no account, no watermark and no paid plan. The browser-based tools have no usage limits.' },
-  { q: 'Do you keep my photos?', a: 'No. Most tools never upload your file at all. The Geo Tagging Tool and PNG compression use our server, which processes the file in memory and discards it straight away.' },
+  { q: 'Do you keep my photos?', a: 'No. Most tools never upload your file at all. The Geo Tagging Tool and TIFF conversion use our server, which processes the file in memory and discards it straight away.' },
   { q: 'Can I request a tool or report a bug?', a: `Yes, and it genuinely shapes what gets built next. Message ${FOUNDER.name} on LinkedIn or use the contact page.` },
   { q: 'Can Ali help with my website’s SEO?', a: `${FOUNDER.name} works as an SEO specialist. The quickest way to talk about your project is a message on LinkedIn.` },
 ];

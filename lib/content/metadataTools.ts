@@ -101,8 +101,8 @@ export const PHOTO_LOCATION_FINDER: Landing = {
 
 export const REMOVE_EXIF: Landing = {
   id: 'remove-exif',
-  metaTitle: 'Remove EXIF Data & Location from Photos – Free, Online',
-  metaDescription: 'Remove GPS location and EXIF metadata from photos free. Lossless for JPG, PNG and WebP, batch up to 20 photos, verified clean. Runs in your browser, nothing uploaded.',
+  metaTitle: 'Remove EXIF Data from Photos – Free EXIF Remover, No Upload',
+  metaDescription: 'Free EXIF remover: clear GPS location and all metadata from photos in one click. Lossless for JPG, PNG and WebP, up to 20 photos, verified clean, nothing uploaded.',
   h1: 'Remove EXIF Data and Location from Photos',
   subtitle: 'Strip GPS location, camera details, dates and all other hidden metadata from your photos before you share them. Lossless, verified, and done in your browser.',
   chips: ['100% free', 'Lossless for JPG, PNG, WebP', 'Batch up to 20', 'Never uploaded'],
@@ -141,12 +141,34 @@ export const REMOVE_EXIF: Landing = {
         'Kept: the colour profile (ICC), so colours look the same as before.',
       ],
     },
+    {
+      title: 'How to clear EXIF data on iPhone, Android, Windows and Mac',
+      paragraphs: [
+        'Your device can remove some metadata itself, but usually only the location, and only one photo at a time:',
+      ],
+      bullets: [
+        'iPhone: before sharing, tap Share, then Options at the top, and turn off Location. To remove it from the photo itself, open it, tap the info (i) button, then Adjust › No Location.',
+        'Android (Google Photos): open the photo, swipe up to see the details, tap the location and choose to remove it.',
+        'Windows: right-click the file, choose Properties › Details › Remove Properties and Personal Information, then create a copy with all possible properties removed.',
+        'Mac: open the photo in Preview, choose Tools › Show Inspector, open the GPS tab and click Remove Location. Other metadata stays.',
+        'This page removes everything (GPS, camera, dates, XMP and IPTC) from up to 20 photos at once, and confirms each file is clean.',
+      ],
+    },
+    {
+      title: 'EXIF remover vs. taking a screenshot',
+      paragraphs: [
+        'A screenshot does leave the original location behind, but it also lowers the resolution, adds the screenshot’s own date and device details, and doesn’t clean the original file you might share later. Removing the metadata keeps the full-quality photo and takes the same few seconds.',
+      ],
+    },
   ],
   faqs: [
     { q: 'Does removing EXIF data reduce image quality?', a: 'Not for JPG, PNG or WebP: only metadata is removed and the image data is copied unchanged. Rotated photos and HEIC files are re-saved at 95% quality.' },
     { q: 'How do I know the metadata is really gone?', a: 'After cleaning, the tool reads the new file again and shows “Verified: no metadata or GPS left”. You can double-check with our EXIF Viewer.' },
     { q: 'Do social media sites remove EXIF data anyway?', a: 'Facebook, Instagram, WhatsApp and X strip most metadata on upload, but email attachments, cloud links, AirDrop, forums and many websites keep it.' },
     { q: 'How do I stop my phone adding location to photos?', a: 'On iPhone: Settings › Privacy & Security › Location Services › Camera › Never. On Android: open the Camera app settings and turn off location tags.' },
+    { q: 'Can I delete EXIF data from a photo for free?', a: 'Yes. This EXIF remover is free with no sign-up, no watermark and no daily limit. Drop in up to 20 photos at a time.' },
+    { q: 'Is clearing EXIF data the same as removing the location?', a: 'No. Removing the location deletes only the GPS coordinates. Clearing EXIF data also deletes the camera model, serial number, dates, software and any captions or author details. This tool clears all of it.' },
+    { q: 'Can removed EXIF data be recovered?', a: 'Not from the cleaned file: the metadata is gone for good. Keep your original if you want to hold on to the location and dates for your own records.' },
     { q: 'Are my photos uploaded?', a: 'No. Everything happens in your browser.' },
   ],
   related: ['exif-viewer', 'photo-location-finder', 'geotag', 'image-compressor', 'heic-to-jpg', 'image-converter'],

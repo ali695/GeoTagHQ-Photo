@@ -244,6 +244,10 @@ export const TOOL_PAGE_EN: ToolPageContent = {
       a: 'A geo tagging tool adds GPS coordinates (latitude and longitude) to the EXIF metadata of an image file, so the photo carries the location where it was taken or where its subject is. PinPixl also lets you add a title, description, keywords and business name.',
     },
     {
+      q: 'What does geo tag mean?',
+      a: 'A geo tag is location information attached to a photo, video or post, usually latitude and longitude. In a photo it is stored in the EXIF GPS fields of the file. Phones add it automatically when camera location is turned on; this tool adds or replaces it for any photo.',
+    },
+    {
       q: 'How do I add GPS location to a photo online?',
       a: 'Upload the photo above, search for an address or drag the pin on the map, then click apply. The tool writes the coordinates into the file and you download the geotagged photo. It takes under a minute and needs no software.',
     },
@@ -273,7 +277,11 @@ export const TOOL_PAGE_EN: ToolPageContent = {
     },
     {
       q: 'Can I geotag several photos at once?',
-      a: 'Yes. Upload up to 10 photos, pin one location and apply it to all of them, then download them together as a ZIP. You can still edit metadata for individual photos.',
+      a: 'Yes. Upload up to 10 photos, pin one location and apply it to all of them, then download them together as a ZIP. You can still edit the title, description and other text fields for individual photos.',
+    },
+    {
+      q: 'How do I geotag photos from a camera without GPS?',
+      a: 'Upload the photos here, pin the place where you took them, and apply. The location is written into each file, so the photos appear on the map in Google Photos, Apple Photos or Lightroom. For a whole trip with many places, tag one batch per location.',
     },
     {
       q: 'Will geotagging reduce my image quality?',

@@ -52,6 +52,7 @@ export default async function Footer({ lang = 'en', messages }: { lang?: string;
             <ul className="space-y-3 text-sm">
               <li><Link href={`${toolLink}#how-it-works`} className={link}>{c.howItWorks || 'How It Works'}</Link></li>
               <li><Link href={`${toolLink}#faq`} className={link}>{c.faq || 'FAQ'}</Link></li>
+              <li><Link href="/blog" className={link}>Blog</Link></li>
               <li><Link href="/about" className={link}>{c.about || 'About'}</Link></li>
               <li><Link href="/contact" className={link}>{c.contact || 'Contact'}</Link></li>
             </ul>
