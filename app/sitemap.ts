@@ -2,12 +2,12 @@ import { MetadataRoute } from 'next';
 import { LANGUAGES } from '@/lib/constants';
 import { TOOLS } from '@/lib/tools';
 import { TOOL_LANGS, pathFor, toolLangs } from '@/lib/i18n';
-import { SITE_URL } from '@/lib/site';
+import { CONTENT_UPDATED, SITE_URL } from '@/lib/site';
 import { BLOG_POSTS } from '@/lib/content/blog';
 
 // Only list URLs that return 200 and are canonical.
-// Update LAST_UPDATED when page content changes.
-const LAST_UPDATED = new Date('2026-11-19');
+// Shares CONTENT_UPDATED (lib/site.ts) with the date shown on pages and in their schema; bump it there.
+const LAST_UPDATED = new Date(CONTENT_UPDATED);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;

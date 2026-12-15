@@ -11,7 +11,7 @@ export const BRAND_COLOR = '#4f46e5';
 export const OG_IMAGE = { url: '/og/pinpixl-og.png', width: 1200, height: 630, alt: 'PinPixl – free photo tools' };
 
 /** Date the page content was last reviewed (shown in bylines and as dateModified in schema). */
-export const CONTENT_UPDATED = '2026-11-19';
+export const CONTENT_UPDATED = '2026-12-15';
 export const updatedLabel = (lang: string) =>
   new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : lang, { month: 'long', year: 'numeric' }).format(new Date(CONTENT_UPDATED));
 

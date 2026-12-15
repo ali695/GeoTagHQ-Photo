@@ -4,7 +4,7 @@ import type { Landing } from './landing';
 
 export const REMOVE_BACKGROUND: Landing = {
   id: 'remove-background',
-  metaTitle: 'Remove Background From Image Free – AI, No Upload, Full Size',
+  metaTitle: 'Remove Background From Image Free – AI, Full Size, No Upload',
   metaDescription: 'Remove the background from any photo free with AI that runs in your browser. Download a full-resolution transparent PNG or pick a white or coloured background. No sign-up.',
   h1: 'Remove Background From an Image, Free and Private',
   subtitle: 'Cut out people, products, pets and objects automatically. Get a transparent PNG at full resolution, or put the cut-out on white or any colour.',
@@ -70,7 +70,7 @@ function transformLanding(kind: 'crop' | 'rotate' | 'flip'): Landing {
     return {
       ...common,
       id: 'crop-image',
-      metaTitle: 'Crop Image Online Free – 1:1, 16:9, 4:5 & Custom Crop',
+      metaTitle: 'Crop Image Online Free – Square, 16:9, 4:5 or Custom',
       metaDescription: 'Crop images online free. Drag to crop or pick a ratio like 1:1 for Instagram, 16:9 for YouTube or 4:5 for portrait posts. Rotate and straighten too. No upload.',
       h1: 'Crop Image: Cut Photos to Any Size or Ratio',
       subtitle: 'Drag the frame to crop any part of a photo, or lock a ratio like 1:1, 16:9 or 4:5. Straighten a tilted horizon and save as JPG, PNG or WebP.',
@@ -113,7 +113,7 @@ function transformLanding(kind: 'crop' | 'rotate' | 'flip'): Landing {
     return {
       ...common,
       id: 'rotate-image',
-      metaTitle: 'Rotate Image Online Free – Turn Photos 90°, 180° or Any Angle',
+      metaTitle: 'Rotate Image Online Free – 90°, 180° or Any Angle',
       metaDescription: 'Rotate images online free. Turn a photo left or right by 90°, flip it upside down, or straighten it by any angle. Works with iPhone photos. No upload, no watermark.',
       h1: 'Rotate Image: Turn Photos Left, Right or Any Angle',
       subtitle: 'Fix sideways and upside-down photos in one click, or straighten a tilted horizon with the fine-angle slider. Save at full resolution.',
@@ -151,7 +151,7 @@ function transformLanding(kind: 'crop' | 'rotate' | 'flip'): Landing {
   return {
     ...common,
     id: 'flip-image',
-    metaTitle: 'Flip Image Online Free – Mirror a Photo Horizontally or Vertically',
+    metaTitle: 'Flip Image Online Free – Mirror Horizontally or Upside Down',
     metaDescription: 'Flip images online free. Mirror a photo horizontally (like a selfie) or flip it vertically, then rotate or crop if needed. No upload, full resolution.',
     h1: 'Flip Image: Mirror a Photo Horizontally or Vertically',
     subtitle: 'Mirror a selfie so the text reads the right way, or flip a picture upside down. Rotate and crop in the same place.',
@@ -195,8 +195,8 @@ export const FLIP_IMAGE = transformLanding('flip');
 
 export const QR_CODE_GENERATOR: Landing = {
   id: 'qr-code-generator',
-  metaTitle: 'Free QR Code Generator – No Sign-Up, Never Expires, PNG & SVG',
-  metaDescription: 'Create free QR codes for websites, Wi-Fi, contacts, email, phone and SMS. Add your logo and colours, download PNG or SVG. Static codes that never expire and don’t track.',
+  metaTitle: 'Free QR Code Generator – No Sign-Up, No Expiration',
+  metaDescription: 'Create free QR codes for websites, Wi-Fi, contacts, email, phone and SMS. Add your logo and colours, download PNG or SVG. Static codes with no expiration and no scan tracking.',
   h1: 'Free QR Code Generator: Codes That Never Expire',
   subtitle: 'Make a QR code for a link, Wi-Fi network, contact card, email, phone number, SMS or text. Pick colours, add a logo, and download PNG or SVG.',
   chips: ['100% free', 'Never expires', 'Logo & colours', 'PNG & SVG'],
@@ -259,8 +259,8 @@ export const QR_CODE_GENERATOR: Landing = {
 
 export const RADIUS_MAP: Landing = {
   id: 'radius-map',
-  metaTitle: 'Radius Map Tool – Draw a Radius Around a Location (Miles or km)',
-  metaDescription: 'Draw a radius on a map around any address, city or ZIP code. Set the distance in miles, km, meters or feet, add several circles, share a link or export KML for Google Earth.',
+  metaTitle: 'Radius Map Tool – Draw a Radius on a Map in Miles or km',
+  metaDescription: 'Draw a radius on a map around any address, ZIP code or your current location. Set the distance in miles, km, meters or feet, add several circles, share a link or export KML for Google Earth.',
   h1: 'Radius Map: Draw a Circle Around Any Location',
   subtitle: 'Search an address or click the map, set a radius in miles or kilometres, and see the area it covers. Add more circles, share the map with a link, or export to Google Earth.',
   chips: ['100% free', 'Miles, km, m, ft', 'Multiple circles', 'KML & GeoJSON export'],

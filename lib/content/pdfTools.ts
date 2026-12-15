@@ -6,7 +6,7 @@ function pdfToImageLanding(fmt: 'JPG' | 'PNG'): Landing {
   const jpg = fmt === 'JPG';
   return {
     id: jpg ? 'pdf-to-jpg' : 'pdf-to-png',
-    metaTitle: jpg ? 'PDF to JPG – Convert PDF Pages to Images Free, No Upload' : 'PDF to PNG – Convert PDF Pages to PNG Images Free',
+    metaTitle: jpg ? 'PDF to JPG Converter – Free Online, High Quality, No Upload' : 'PDF to PNG Converter – Free Online, High Quality, No Upload',
     metaDescription: jpg
       ? 'Convert PDF to JPG free in your browser. Turn every page or only the pages you pick into high-quality JPG images at up to 300 DPI. No upload, no sign-up.'
       : 'Convert PDF to PNG free. Save PDF pages as sharp, lossless PNG images at 72, 150 or 300 DPI. Runs in your browser: no upload, no watermark.',
@@ -72,7 +72,7 @@ export const PDF_TO_PNG = pdfToImageLanding('PNG');
 
 export const MERGE_PDF: Landing = {
   id: 'merge-pdf',
-  metaTitle: 'Merge PDF – Combine PDF Files Into One, Free & Private',
+  metaTitle: 'Merge PDF Files Online Free – Combine PDFs Into One',
   metaDescription: 'Merge PDF files online free. Combine up to 50 PDFs into one document in the order you choose. Runs in your browser: no upload, no watermark, no sign-up.',
   h1: 'Merge PDF: Combine PDF Files Into One',
   subtitle: 'Put several PDFs together into a single document. Set the order with the arrows and download the merged file in seconds.',
@@ -121,8 +121,8 @@ export const MERGE_PDF: Landing = {
 
 export const SPLIT_PDF: Landing = {
   id: 'split-pdf',
-  metaTitle: 'Split PDF – Extract Pages or Split a PDF Into Files, Free',
-  metaDescription: 'Split PDF files free in your browser. Extract the pages you pick, split every page into its own PDF, or split by ranges. No upload, no watermark, no sign-up.',
+  metaTitle: 'Split PDF Online Free – Extract Pages or Split Into Files',
+  metaDescription: 'Split PDF files free in your browser. Extract the pages you pick, split into multiple files, or split by page ranges. No upload, no watermark, no sign-up.',
   h1: 'Split PDF: Extract Pages or Split Into Separate Files',
   subtitle: 'Take the pages you need out of a PDF, or cut it into several smaller PDFs. Click thumbnails or type page ranges.',
   chips: ['100% free', 'Visual page picker', 'Ranges & every N pages', 'No upload'],
@@ -162,7 +162,7 @@ export const SPLIT_PDF: Landing = {
 
 export const SIGN_PDF: Landing = {
   id: 'sign-pdf',
-  metaTitle: 'Sign PDF Free – Add Your Signature to a PDF Online',
+  metaTitle: 'Sign PDF Online Free – Add Your Signature to a PDF',
   metaDescription: 'Sign a PDF free without an account. Draw, type or upload your signature, add your name and the date, drag it into place and download. No upload, no watermark.',
   h1: 'Sign PDF: Add Your Signature to a PDF for Free',
   subtitle: 'Draw your signature with a mouse or finger, type it in a handwriting font, or upload a photo of it. Then place it on the page and download the signed PDF.',

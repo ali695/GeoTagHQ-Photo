@@ -68,7 +68,26 @@ export default async function Footer({ lang = 'en', messages }: { lang?: string;
           </div>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-slate-800 flex flex-col-reverse gap-6 md:flex-row md:items-center md:justify-between">
+        {/* Every tool not in the menu above, so each page is one click from anywhere on the site. */}
+        {(() => {
+          const more = availableTools(lang).filter((t) => !t.inMenu);
+          if (!more.length) return null;
+          return (
+            <nav aria-label={ui.tools} className="mt-12">
+              <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+                {more.map((t) => (
+                  <li key={t.id}>
+                    <Link href={toolHref(lang, t.path)} className="text-slate-500 hover:text-white transition-colors">
+                      {toolText(t, lang, { name: ui.geotagName, desc: ui.geotagDesc }).name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          );
+        })()}
+
+        <div className="mt-10 pt-8 border-t border-slate-800 flex flex-col-reverse gap-6 md:flex-row md:items-center md:justify-between">
           <p className="text-sm">
             &copy; {new Date().getFullYear()} PinPixl. {c.allRightsReserved || 'All rights reserved.'}{' '}
             <span className="text-slate-600">·</span>{' '}

@@ -18,16 +18,16 @@ import { OG_IMAGE, SITE_URL } from '@/lib/site';
 const SITE = SITE_URL;
 
 export const metadata: Metadata = {
-  title: { absolute: 'PinPixl – Free Photo Tools: Geotag, EXIF Viewer & Image Converter' },
+  title: { absolute: 'Free Online Photo & PDF Tools – Geotag, Convert, Compress | PinPixl' },
   description:
-    'Free photo tools: geotag photos, remove EXIF data, convert HEIC, WebP and JPG to PDF, resize images and compress to an exact KB size. No sign-up.',
+    'Free photo and PDF tools: geotag photos, remove EXIF data, convert HEIC and WebP, merge and sign PDFs, remove backgrounds and compress to an exact KB. No sign-up.',
   alternates: {
     canonical: `${SITE}/`,
     languages: Object.fromEntries([...LANGUAGES.map((l) => [l.code, l.code === 'en' ? `${SITE}/` : `${SITE}/${l.code}`]), ['x-default', `${SITE}/`]]),
   },
   openGraph: {
-    title: 'PinPixl – Free Photo, Location & Image Tools',
-    description: 'Geotag photos, read and remove EXIF data, convert HEIC and WebP, and compress images. Free, private, no sign-up.',
+    title: 'PinPixl – Free Online Photo & PDF Tools',
+    description: 'Geotag photos, remove EXIF data, convert images, merge and sign PDFs, remove backgrounds and make QR codes. Free, private, no sign-up.',
     url: `${SITE}/`,
     type: 'website',
     siteName: 'PinPixl',
