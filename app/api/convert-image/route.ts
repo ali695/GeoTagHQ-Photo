@@ -1,6 +1,7 @@
 import { guard } from '@/lib/rateLimit';
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
+import { contentDisposition } from "@/lib/contentDisposition";
 
 const MAX_BYTES = 25 * 1024 * 1024;
 
@@ -61,7 +62,7 @@ export async function POST(req: NextRequest) {
       default:
         return new NextResponse(buffer as unknown as BodyInit, {
           status: 200,
-          headers: { "Content-Type": file.type, "Content-Disposition": `attachment; filename="${encodeURIComponent(file.name)}"` },
+          headers: { "Content-Type": file.type, "Content-Disposition": contentDisposition(file.name) },
         });
     }
 
@@ -70,7 +71,7 @@ export async function POST(req: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": mimeType,
-        "Content-Disposition": `attachment; filename="${encodeURIComponent(newFileName)}"`,
+        "Content-Disposition": contentDisposition(newFileName),
       },
     });
   } catch (error: any) {

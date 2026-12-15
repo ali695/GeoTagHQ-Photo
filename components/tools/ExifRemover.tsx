@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Loader2, X, ShieldCheck, MapPin, Camera, Calendar, AlertTriangle, Trash2, Eraser, Info } from 'lucide-react';
 import FileDrop from './FileDrop';
 import { downloadBlob, downloadZip, formatBytes } from '@/lib/imageIO';
@@ -23,7 +23,9 @@ export default function ExifRemover() {
   const [items, setItems] = useState<Item[]>([]);
   const [busy, setBusy] = useState(false);
   const ref = useRef(items);
-  ref.current = items;
+  useEffect(() => {
+    ref.current = items;
+  }, [items]);
 
   const update = (id: string, patch: Partial<Item>) => setItems((p) => p.map((i) => (i.id === id ? { ...i, ...patch } : i)));
 

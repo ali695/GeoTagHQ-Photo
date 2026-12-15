@@ -83,6 +83,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // English pages (app/(site)) and localized pages (app/[lang]) have separate root layouts,
+  // so unmatched URLs need app/global-not-found.tsx.
+  experimental: { globalNotFound: true },
   reactStrictMode: true,
   // Don't advertise the framework in an X-Powered-By header.
   poweredByHeader: false,

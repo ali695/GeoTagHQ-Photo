@@ -1,7 +1,7 @@
 import { guard } from '@/lib/rateLimit';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
-import { SITE_URL } from '@/lib/site';
+import { nominatim, NominatimBusyError } from '@/lib/nominatim';
 
 const schema = z.object({
   query: z.string().min(2).max(200)
@@ -28,12 +28,17 @@ export async function GET(request: Request) {
 
     const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(validQuery)}&format=json&addressdetails=1&limit=8${lang ? `&accept-language=${lang}` : ''}`;
     
-    const response = await fetch(url, {
-      headers: {
-        'Accept': 'application/json',
-        'User-Agent': `PinPixl/1.0 (+${SITE_URL})`
-      },
-    });
+    // Throttled to Nominatim's 1 request/second policy and cached (see lib/nominatim.ts).
+    let upstream;
+    try {
+      upstream = await nominatim(url);
+    } catch (e) {
+      if (e instanceof NominatimBusyError) {
+        return NextResponse.json({ success: false, error: e.message }, { status: 429, headers: { 'Retry-After': '2' } });
+      }
+      throw e;
+    }
+    const response = { ok: upstream.status === 200, status: upstream.status };
 
     if (!response.ok) {
         if (response.status === 429) {
@@ -48,7 +53,7 @@ export async function GET(request: Request) {
       );
     }
 
-    const data = await response.json();
+    const data: any = upstream.data;
 
     if (!Array.isArray(data)) {
       return NextResponse.json({ success: true, results: [] });

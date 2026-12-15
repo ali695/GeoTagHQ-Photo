@@ -181,8 +181,9 @@ function Picker({
     }
     const input = query.trim();
     if (input.length < 3 || parseCoordinates(input)) {
-      setSuggestions([]);
-      return;
+      // Cleared in a callback rather than during the effect itself (avoids an extra render pass).
+      const clear = setTimeout(() => setSuggestions([]), 0);
+      return () => clearTimeout(clear);
     }
     let cancelled = false;
     const t = setTimeout(async () => {
@@ -322,6 +323,8 @@ function Picker({
             <div className="relative flex-1">
               <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden />
               <input
+                role="combobox"
+                aria-controls="gmap-suggest-list"
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
@@ -349,7 +352,7 @@ function Picker({
               )}
               {busy && <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-blue-600 animate-spin" />}
               {open && suggestions.length > 0 && (
-                <ul className="absolute top-full left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-2xl" role="listbox">
+                <ul className="absolute top-full left-0 right-0 mt-2 max-h-80 overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-2xl" id="gmap-suggest-list" role="listbox">
                   {suggestions.map((s, i) => (
                     <li key={s.id} role="option" aria-selected={i === active}>
                       <button

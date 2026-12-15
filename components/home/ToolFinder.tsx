@@ -73,6 +73,8 @@ export default function ToolFinder({ tools, dark = false }: { tools: ToolEntry[]
       >
         <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" aria-hidden />
         <input
+          role="combobox"
+          aria-controls="tool-finder-list"
           ref={inputRef}
           value={q}
           onChange={(e) => {
@@ -103,7 +105,7 @@ export default function ToolFinder({ tools, dark = false }: { tools: ToolEntry[]
         {q && (
           <div className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             {results.length > 0 ? (
-              <ul role="listbox">
+              <ul id="tool-finder-list" role="listbox">
                 {results.map((t, i) => (
                   <li key={t.id} role="option" aria-selected={i === active}>
                     <Link

@@ -6,9 +6,22 @@
 type Bucket = { count: number; resetAt: number };
 const buckets = new Map<string, Bucket>();
 
+// How many proxies in front of the app append to X-Forwarded-For. Each proxy adds the
+// address it received the request from to the END of the list, so the trustworthy client
+// address is counted from the right. The leftmost entries are whatever the visitor sent
+// and can be faked to dodge the limit. Default 1 (one load balancer, e.g. Cloud Run).
+// Set TRUSTED_PROXY_HOPS=2 if another proxy such as a CDN sits in front of it.
+const TRUSTED_HOPS = Math.max(1, Number(process.env.TRUSTED_PROXY_HOPS) || 1);
+
 export function clientIp(req: Request): string {
-  const fwd = req.headers.get('x-forwarded-for');
-  return (fwd ? fwd.split(',')[0] : req.headers.get('x-real-ip')) || 'unknown';
+  const h = req.headers;
+  // On Vercel these are set by the platform and can't be supplied by visitors.
+  // Anywhere else a visitor could send them, so they are ignored.
+  const platform = process.env.VERCEL ? h.get('x-vercel-forwarded-for') || h.get('x-real-ip') : null;
+  if (platform) return platform.split(',')[0].trim();
+  const chain = (h.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
+  if (chain.length) return chain[Math.max(0, chain.length - TRUSTED_HOPS)];
+  return h.get('x-real-ip') || 'unknown';
 }
 
 /** Returns a 429 response when the caller is over the limit, or null to continue. */

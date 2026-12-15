@@ -41,7 +41,9 @@ export default function ImageConverter({
   const [maxSize, setMaxSize] = useState(0);
   const [busy, setBusy] = useState(false);
   const itemsRef = useRef(items);
-  itemsRef.current = items;
+  useEffect(() => {
+    itemsRef.current = items;
+  }, [items]);
 
   useEffect(
     () => () => {

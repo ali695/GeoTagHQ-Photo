@@ -3,9 +3,10 @@
 import { useState, useCallback } from 'react';
 import { useParams } from 'next/navigation';
 import UploadDropzone from './UploadDropzone';
-import { readImageMetadata } from '@/lib/exif';
+import { copyJpegExif, exifDateString, readImageMetadata } from '@/lib/exif';
 import { heicToBlob, isHeicFile, replaceExt } from '@/lib/imageIO';
 import { readGpsAny } from '@/lib/exifAny';
+import { fileNameFromDisposition } from '@/lib/contentDisposition';
 import { ImageFile, ImageMetadata } from '@/types/image';
 import { GeoCoordinates } from '@/types/geo';
 import MetadataPanel from './MetadataPanel';
@@ -142,7 +143,7 @@ export default function GeoTaggingTool({ messages }: { messages?: any }) {
           setSelectedLoc({ displayName: "Custom coordinates selected", lat: newCoords.lat, lon: newCoords.lng, source, provider });
         });
     }
-  }, []);
+  }, [lang]);
 
   const handleDrop = async (acceptedFiles: File[]) => {
     setErrorInfo(null);
@@ -236,9 +237,13 @@ export default function GeoTaggingTool({ messages }: { messages?: any }) {
         setFiles([...updatedFiles]);
         file = updatedFiles[i];
         try {
-          const targetBlob = file.editedBlob || file.originalFile;
-          const extName = file.name.substring(file.name.lastIndexOf('.'));
-          const standardFile = new File([targetBlob], file.name, { type: file.type || 'application/octet-stream' });
+          let targetBlob: Blob = file.editedBlob || file.originalFile;
+          // The editor re-encodes the photo, which drops its EXIF. Put the original
+          // camera, date and lens data back before the location is added.
+          if (file.editedBlob && file.editedBlob.type === 'image/jpeg' && file.originalFile.type === 'image/jpeg') {
+            targetBlob = await copyJpegExif(file.originalFile, file.editedBlob);
+          }
+          const standardFile = new File([targetBlob], file.name, { type: targetBlob.type || file.type || 'application/octet-stream' });
           const formData = new FormData();
           formData.append("file", standardFile);
           if (coords) {
@@ -247,9 +252,15 @@ export default function GeoTaggingTool({ messages }: { messages?: any }) {
           }
           formData.append("exportFormat", exportFormat);
           formData.append("compressionMode", compressionMode);
-          if (globalMetadataEdits.cameraMake) formData.append("cameraMake", globalMetadataEdits.cameraMake);
-          if (globalMetadataEdits.cameraModel) formData.append("cameraModel", globalMetadataEdits.cameraModel);
-          if (globalMetadataEdits.dateTaken) formData.append("dateTaken", globalMetadataEdits.dateTaken);
+          // HEIC photos were converted to JPEG in the browser, which loses their EXIF, so
+          // fall back to the camera and date read from the original file.
+          const fromHeic = file.convertedFrom === 'HEIC' ? file.metadata : undefined;
+          const make = globalMetadataEdits.cameraMake || fromHeic?.cameraMake;
+          const model = globalMetadataEdits.cameraModel || fromHeic?.cameraModel;
+          const taken = exifDateString(globalMetadataEdits.dateTaken || fromHeic?.dateTaken);
+          if (make) formData.append("cameraMake", make);
+          if (model) formData.append("cameraModel", model);
+          if (taken) formData.append("dateTaken", taken);
           const seoFields = [
             'title', 'description', 'keywords', 'businessName', 'serviceCategory', 
             'city', 'district', 'country', 'streetAddress', 'postalCode', 
@@ -275,11 +286,9 @@ export default function GeoTaggingTool({ messages }: { messages?: any }) {
           }
           const disposition = res.headers.get("Content-Disposition");
           let finalName = file.name;
-          if (disposition && disposition.indexOf("filename=") !== -1) {
-             const match = disposition.match(/filename="?([^"]+)"?/);
-             if (match && match[1]) {
-                finalName = match[1];
-             }
+          const nameFromServer = fileNameFromDisposition(disposition);
+          if (nameFromServer) {
+             finalName = nameFromServer;
           } else {
              const wasConverted = res.headers.get("X-Converted") === "true";
              if (wasConverted) {

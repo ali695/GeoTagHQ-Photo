@@ -31,7 +31,9 @@ export default function ImageCompressor() {
   const [maxWidth, setMaxWidth] = useState(0);
   const [busy, setBusy] = useState(false);
   const ref = useRef(items);
-  ref.current = items;
+  useEffect(() => {
+    ref.current = items;
+  }, [items]);
 
   useEffect(() => () => ref.current.forEach((i) => i.preview && URL.revokeObjectURL(i.preview)), []);
 

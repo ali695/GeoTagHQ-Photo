@@ -13,25 +13,58 @@ export type StripResult = { blob: Blob; name: string; method: 'lossless' | 're-e
 const u8 = async (b: Blob) => new Uint8Array(await b.arrayBuffer());
 const ascii = (b: Uint8Array, at: number, len: number) => String.fromCharCode(...b.subarray(at, at + len));
 
-/** JPEG: drop APP1 (EXIF/XMP), APP12/APP13 (Ducky/IPTC/Photoshop) and COM; keep APP0, APP2 (ICC), APP14 and image data. */
+/** APPn segments that affect how the image looks; every other APPn and COM is metadata. */
+function keepAppSegment(marker: number, seg: Uint8Array): boolean {
+  const id = ascii(seg, 4, 12);
+  if (marker === 0xe0) return id.startsWith('JFIF') || id.startsWith('JFXX'); // JFIF header
+  if (marker === 0xe2) return id.startsWith('ICC_PROFILE'); // colour profile (not MPF)
+  if (marker === 0xee) return id.startsWith('Adobe'); // colour transform for CMYK/YCCK
+  return false;
+}
+
+/**
+ * JPEG: keep only the segments needed to decode and colour the image, and stop at the
+ * end of the main image. Phones and cameras often append more images after it (MPF
+ * previews, Ultra HDR gain maps, depth maps) that carry their own EXIF, XMP and GPS.
+ */
 function stripJpeg(b: Uint8Array): Uint8Array {
   if (b[0] !== 0xff || b[1] !== 0xd8) throw new Error('Not a JPEG');
   const out: Uint8Array[] = [b.subarray(0, 2)];
   let pos = 2;
-  while (pos + 4 <= b.length) {
+  let ended = false;
+  while (pos + 2 <= b.length) {
     if (b[pos] !== 0xff) throw new Error('Corrupt JPEG');
     const marker = b[pos + 1];
-    if (marker === 0xda) {
-      // Start of scan: the rest is compressed image data, copy as-is.
-      out.push(b.subarray(pos));
+    if (marker === 0xff) {
+      pos += 1; // fill byte before a marker
+      continue;
+    }
+    if (marker === 0xd9) {
+      out.push(b.subarray(pos, pos + 2)); // EOI: everything after it is dropped
+      ended = true;
       break;
     }
+    if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      out.push(b.subarray(pos, pos + 2)); // standalone markers have no length
+      pos += 2;
+      continue;
+    }
+    if (pos + 4 > b.length) throw new Error('Corrupt JPEG');
     const len = (b[pos + 2] << 8) | b[pos + 3];
     const seg = b.subarray(pos, pos + 2 + len);
-    const drop = marker === 0xe1 || marker === 0xec || marker === 0xed || marker === 0xfe;
-    if (!drop) out.push(seg);
+    const isMeta = (marker >= 0xe0 && marker <= 0xef) || marker === 0xfe;
+    if (!isMeta || keepAppSegment(marker, seg)) out.push(seg);
     pos += 2 + len;
+    if (marker === 0xda) {
+      // Entropy-coded scan data runs until the next real marker. Inside it 0xFF is
+      // followed by 0x00 (stuffing) or a restart marker D0-D7.
+      const start = pos;
+      while (pos + 1 < b.length && !(b[pos] === 0xff && b[pos + 1] !== 0x00 && !(b[pos + 1] >= 0xd0 && b[pos + 1] <= 0xd7))) pos++;
+      if (pos + 1 >= b.length) pos = b.length; // ran off the end without a marker
+      out.push(b.subarray(start, pos));
+    }
   }
+  if (!ended) out.push(new Uint8Array([0xff, 0xd9])); // truncated file: close it properly
   const total = out.reduce((s, x) => s + x.length, 0);
   const res = new Uint8Array(total);
   let o = 0;
@@ -64,7 +97,9 @@ function stripPng(b: Uint8Array): Uint8Array {
   return res;
 }
 
-/** WebP: drop EXIF and XMP chunks, clear their VP8X flags and fix the RIFF size. */
+const WEBP_KEEP = new Set(['VP8 ', 'VP8L', 'VP8X', 'ALPH', 'ANIM', 'ANMF', 'ICCP']);
+
+/** WebP: drop EXIF, XMP and unknown chunks, clear the VP8X metadata flags and fix the RIFF size. */
 function stripWebp(b: Uint8Array): Uint8Array {
   const parts: Uint8Array[] = [];
   let pos = 12;
@@ -72,7 +107,8 @@ function stripWebp(b: Uint8Array): Uint8Array {
     const id = ascii(b, pos, 4);
     const size = (b[pos + 4] | (b[pos + 5] << 8) | (b[pos + 6] << 16) | (b[pos + 7] << 24)) >>> 0;
     const end = pos + 8 + size + (size % 2);
-    if (id !== 'EXIF' && id !== 'XMP ') {
+    // Keep only chunks needed to show the image; unknown chunks can hold metadata.
+    if (WEBP_KEEP.has(id)) {
       const chunk = b.slice(pos, Math.min(end, b.length));
       if (id === 'VP8X') chunk[8] &= ~(0x08 | 0x04); // clear EXIF and XMP flags
       parts.push(chunk);

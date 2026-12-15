@@ -50,7 +50,9 @@ export default function ImageResizer() {
   const [quality, setQuality] = useState(90);
   const [busy, setBusy] = useState(false);
   const ref = useRef(items);
-  ref.current = items;
+  useEffect(() => {
+    ref.current = items;
+  }, [items]);
   useEffect(() => () => ref.current.forEach((i) => i.preview && URL.revokeObjectURL(i.preview)), []);
 
   const requeue = () => setItems((p) => p.map((i) => (i.status === 'done' ? { ...i, status: 'queued' } : i)));

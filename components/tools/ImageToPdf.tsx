@@ -22,7 +22,9 @@ export default function ImageToPdf({ format = 'JPG' }: { format?: 'JPG' | 'PNG' 
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Blob | null>(null);
   const ref = useRef(items);
-  ref.current = items;
+  useEffect(() => {
+    ref.current = items;
+  }, [items]);
   useEffect(() => () => ref.current.forEach((i) => i.preview && URL.revokeObjectURL(i.preview)), []);
 
   const add = (files: File[]) => {

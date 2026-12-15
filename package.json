@@ -1,5 +1,5 @@
 {
-  "name": "ai-studio-applet",
+  "name": "pinpixl",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
-    "clean": "next clean"
+    "clean": "next clean",
+    "typecheck": "tsc --noEmit",
+    "test:api": "node scripts/test-api.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.17.0",
@@ -35,6 +37,7 @@
     "react-leaflet": "^5.0.0",
     "sharp": "^0.34.5",
     "tailwind-merge": "^3.3.1",
+    "undici": "^7.30.5",
     "zod": "^4.4.3"
   },
   "devDependencies": {

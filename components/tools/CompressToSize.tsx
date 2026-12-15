@@ -57,7 +57,9 @@ export default function CompressToSize({ targetKB = 100 }: { targetKB?: number }
   const [format, setFormat] = useState<'image/jpeg' | 'image/webp'>('image/jpeg');
   const [busy, setBusy] = useState(false);
   const ref = useRef(items);
-  ref.current = items;
+  useEffect(() => {
+    ref.current = items;
+  }, [items]);
   useEffect(() => () => ref.current.forEach((i) => i.preview && URL.revokeObjectURL(i.preview)), []);
 
   const requeue = () => setItems((p) => p.map((i) => (i.status === 'done' ? { ...i, status: 'queued' } : i)));

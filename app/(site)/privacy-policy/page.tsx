@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { OG_IMAGE, SITE_URL } from '@/lib/site';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -36,7 +37,7 @@ export default function PrivacyPolicy() {
         </p>
 
         <h2>4. Contact Us</h2>
-        <p>If you have any questions about this Privacy Policy, please use our <a href="/contact">Contact page</a>.</p>
+        <p>If you have any questions about this Privacy Policy, please use our <Link href="/contact">Contact page</Link>.</p>
       </main>
       <Footer />
     </div>

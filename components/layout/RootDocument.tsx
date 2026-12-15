@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import { headers } from 'next/headers';
 import { Inter, Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
-import './globals.css'; // Global styles
+import '@/app/globals.css'; // Global styles
 import MotionObserver from '@/components/motion/MotionObserver';
 import { FOUNDER, OG_IMAGE, SITE_URL } from '@/lib/site';
 
@@ -12,11 +11,11 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], variable: '
 const serif = Instrument_Serif({ subsets: ['latin', 'latin-ext'], weight: '400', style: ['normal', 'italic'], variable: '--font-instrument', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin', 'latin-ext'], variable: '--font-jbmono', display: 'swap' });
 
-export const viewport: Viewport = {
+export const rootViewport: Viewport = {
   themeColor: "#f4f1ea",
 };
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   title: {
     template: '%s | PinPixl',
     default: 'PinPixl – Free Photo Tools',
@@ -43,22 +42,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
 };
 
-export default async function RootLayout({children}: {children: React.ReactNode}) {
-  const headersList = await headers();
-  const pathname = headersList.get('x-pathname') || '';
-  
-  let lang = 'en';
-  let dir = 'ltr';
-  
-  const match = pathname.match(/^\/([a-z]{2})(?:\/|$)/);
-  if (match) {
-    const locale = match[1];
-    const supported = ['de', 'es', 'pt', 'fr', 'it', 'nl', 'tr', 'ar', 'hi', 'id', 'ja', 'ko'];
-    if (supported.includes(locale)) {
-      lang = locale;
-      if (lang === 'ar') dir = 'rtl';
-    }
-  }
+/** Languages that have their own URL prefix (/de, /ar, ...). English lives at the root. */
+export const SITE_LOCALES = ['de', 'es', 'pt', 'fr', 'it', 'nl', 'tr', 'ar', 'hi', 'id', 'ja', 'ko'];
+const RTL = new Set(['ar']);
+
+// The <html> shell shared by the English root layout (app/(site)/layout.tsx), the
+// localized root layout (app/[lang]/layout.tsx) and app/global-not-found.tsx.
+// The language comes from the route, not from request headers, so every page can be
+// prerendered at build time instead of rendered on each request.
+export default function RootDocument({ lang = 'en', children }: { lang?: string; children: React.ReactNode }) {
+  const dir = RTL.has(lang) ? 'rtl' : 'ltr';
 
   const siteUrl = SITE_URL;
 
@@ -99,6 +92,8 @@ export default async function RootLayout({children}: {children: React.ReactNode}
 
   return (
     <html lang={lang} dir={dir} className={`${inter.variable} ${jakarta.variable} ${serif.variable} ${mono.variable}`} suppressHydrationWarning>
+      {/* Root layout: a plain <head> is correct here (next/head is for the pages router). */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossOrigin="" />
         {/* Marks JS as available before first paint, so scroll-reveal styles only apply when they can be undone.

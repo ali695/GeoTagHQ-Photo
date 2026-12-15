@@ -2,10 +2,9 @@
 // so the API key is not shipped to visitors.
 import { GoogleGenAI } from "@google/genai";
 
-// Prefer the server-only GEMINI_API_KEY. NEXT_PUBLIC_GEMINI_API_KEY is accepted as a
-// fallback so existing deployments keep working, but it should be removed and the key
-// rotated: anything named NEXT_PUBLIC_ is visible to every visitor.
-export const geminiApiKey = () => process.env.GEMINI_API_KEY || process.env.NEXT_PUBLIC_GEMINI_API_KEY;
+// Only the server-only GEMINI_API_KEY is read. Never put the key in a NEXT_PUBLIC_ variable:
+// those are bundled into the JavaScript every visitor downloads.
+export const geminiApiKey = () => process.env.GEMINI_API_KEY;
 export const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3-flash-preview";
 
 export async function generateSeoMetadata(params: {

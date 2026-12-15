@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Sparkles, Loader2, Copy, Check, X, Trash2, Code2, ImageIcon, AlertCircle } from 'lucide-react';
 import FileDrop from './FileDrop';
 import { encodeCanvas, fileToCanvas, isHeicFile } from '@/lib/imageIO';
@@ -45,7 +45,9 @@ export default function AltTextGenerator() {
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const ref = useRef(items);
-  ref.current = items;
+  useEffect(() => {
+    ref.current = items;
+  }, [items]);
 
   const update = (id: string, patch: Partial<Item>) => setItems((p) => p.map((i) => (i.id === id ? { ...i, ...patch } : i)));
 

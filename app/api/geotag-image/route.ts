@@ -1,6 +1,7 @@
 import { guard } from '@/lib/rateLimit';
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
+import { contentDisposition } from "@/lib/contentDisposition";
 import { z } from "zod";
 import piexif from "piexifjs";
 
@@ -15,6 +16,17 @@ function degToDmsRational(degrees: number): [[number, number], [number, number],
     [min, 1],
     [Math.round(sec * 10000), 10000],
   ];
+}
+
+// EXIF dates have no time zone: they are the photo's local time. The browser sends
+// "YYYY:MM:DD HH:MM:SS" (or an <input type="datetime-local"> value), which is copied
+// field by field. Parsing it with new Date() would shift it into the server's time zone.
+function toExifDate(value: string): string | null {
+  const m = value.trim().match(/^(\d{4})[:-](\d{2})[:-](\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if (!m) return null;
+  const [, y, mo, d, h, mi, s = '00'] = m;
+  if (+mo < 1 || +mo > 12 || +d < 1 || +d > 31 || +h > 23 || +mi > 59 || +s > 59) return null;
+  return `${y}:${mo}:${d} ${h}:${mi}:${s}`;
 }
 
 // Convert string to UCS-2 byte array for Windows XP tags
@@ -33,7 +45,7 @@ function toUCS2ByteArray(str: string): number[] {
 const SEOSchema = z.object({
   title: z.string().max(120).optional(),
   description: z.string().max(300).optional(),
-  keywords: z.string().optional(),
+  keywords: z.string().max(1000).optional(),
   businessName: z.string().max(80).optional(),
   serviceCategory: z.string().max(80).optional(),
   city: z.string().max(80).optional(),
@@ -44,10 +56,10 @@ const SEOSchema = z.object({
   stateRegion: z.string().max(80).optional(),
   countryCode: z.string().max(2).optional(),
   websiteUrl: z.union([z.string().url(), z.literal('')]).optional(),
-  schemaMarkup: z.string().optional(),
-  ogTags: z.string().optional(),
-  hreflang: z.string().optional(),
-  semanticClusters: z.string().optional(),
+  schemaMarkup: z.string().max(20000).optional(),
+  ogTags: z.string().max(5000).optional(),
+  hreflang: z.string().max(5000).optional(),
+  semanticClusters: z.string().max(1000).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -59,8 +71,8 @@ export async function POST(req: NextRequest) {
     const file = formData.get("file") as File | null;
     const lat = formData.get("lat")?.toString();
     const lng = formData.get("lng")?.toString();
-    const make = formData.get("cameraMake")?.toString();
-    const model = formData.get("cameraModel")?.toString();
+    const make = formData.get("cameraMake")?.toString().slice(0, 100);
+    const model = formData.get("cameraModel")?.toString().slice(0, 100);
     const dateTaken = formData.get("dateTaken")?.toString();
     const forceJpgConversion = formData.get("bestCompatibility") === "true";
 
@@ -85,12 +97,12 @@ export async function POST(req: NextRequest) {
       semanticClusters: formData.get("semanticClusters")?.toString() || undefined,
     };
 
-    let seoData;
-    try {
-      seoData = SEOSchema.parse(seoDataRaw);
-    } catch (e: any) {
-      return NextResponse.json({ error: "Validation Error on SEO fields", details: e.errors }, { status: 400 });
+    const parsedSeo = SEOSchema.safeParse(seoDataRaw);
+    if (!parsedSeo.success) {
+      const field = parsedSeo.error.issues[0]?.path.join('.') || 'metadata';
+      return NextResponse.json({ error: `The ${field} field is too long or invalid.` }, { status: 400 });
     }
+    const seoData = parsedSeo.data;
 
     if (!file) {
       return NextResponse.json({ error: "Missing uploaded file." }, { status: 400 });
@@ -205,15 +217,11 @@ export async function POST(req: NextRequest) {
     // Set Camera attributes
     if (make) exifObject['0th'][piexif.ImageIFD.Make] = make;
     if (model) exifObject['0th'][piexif.ImageIFD.Model] = model;
-    if (dateTaken) {
-       const d = new Date(dateTaken);
-       if (!isNaN(d.getTime())) {
-          const pad = (n: number) => n.toString().padStart(2, '0');
-          const dateStr = `${d.getFullYear()}:${pad(d.getMonth()+1)}:${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-          exifObject['Exif'][piexif.ExifIFD.DateTimeOriginal] = dateStr;
-          exifObject['Exif'][piexif.ExifIFD.DateTimeDigitized] = dateStr;
-          exifObject['0th'][piexif.ImageIFD.DateTime] = dateStr;
-       }
+    const dateStr = dateTaken ? toExifDate(dateTaken) : null;
+    if (dateStr) {
+       exifObject['Exif'][piexif.ExifIFD.DateTimeOriginal] = dateStr;
+       exifObject['Exif'][piexif.ExifIFD.DateTimeDigitized] = dateStr;
+       exifObject['0th'][piexif.ImageIFD.DateTime] = dateStr;
     }
 
     // Set SEO Data into EXIF using available fields
@@ -258,7 +266,7 @@ export async function POST(req: NextRequest) {
       finalBuffer = Buffer.from(base64Data, 'base64');
     } catch (e: any) {
       console.error("piexifjs error:", e);
-      return NextResponse.json({ error: "Failed to embed metadata: " + e.message }, { status: 500 });
+      return NextResponse.json({ error: "The metadata could not be written into this image. Try shorter text fields or export as JPG." }, { status: 422 });
     }
 
     let formatToConvert = targetFormat === 'original' ? (['jpg', 'jpeg'].includes(originalExt) ? 'jpg' : originalExt) : targetFormat;
@@ -301,6 +309,7 @@ export async function POST(req: NextRequest) {
        // Fallback to jpeg
        mimeType = 'image/jpeg';
        ext = 'jpg';
+       convertedFormat = originalExt !== 'jpg' && originalExt !== 'jpeg';
     }
 
     const newFileName = file.name.replace(/\.[^/.]+$/, "") + "-geotagged." + ext;
@@ -309,13 +318,13 @@ export async function POST(req: NextRequest) {
       status: 200,
       headers: {
         "Content-Type": mimeType,
-        "Content-Disposition": `attachment; filename="${newFileName}"`,
+        "Content-Disposition": contentDisposition(newFileName),
         "X-Converted": convertedFormat ? "true" : "false"
       }
     });
 
   } catch (error: any) {
     console.error("Geotagging error:", error);
-    return NextResponse.json({ error: error.message || "Failed to process image" }, { status: 500 });
+    return NextResponse.json({ error: "This image could not be processed. It may be damaged or in an unsupported format." }, { status: 500 });
   }
 }

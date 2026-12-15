@@ -1,21 +1,6 @@
 import { parseExifAny } from './exifAny';
 import piexif from 'piexifjs';
-import { GeoCoordinates } from '@/types/geo';
 import { ImageMetadata } from '@/types/image';
-
-function degToDmsRational(degrees: number): [[number, number], [number, number], [number, number]] {
-  const d = Math.abs(degrees);
-  const deg = Math.floor(d);
-  const min = Math.floor((d - deg) * 60);
-  const sec = (d - deg - min / 60) * 3600;
-
-  // We multiply seconds by 10000 to keep precision
-  return [
-    [deg, 1],
-    [min, 1],
-    [Math.round(sec * 10000), 10000],
-  ];
-}
 
 export async function readImageMetadata(file: File): Promise<ImageMetadata> {
   try {
@@ -67,121 +52,47 @@ export async function readImageMetadata(file: File): Promise<ImageMetadata> {
   }
 }
 
-export async function writeGeoToJpeg(
-  file: File | Blob, 
-  coords: GeoCoordinates, 
-  edits?: Partial<ImageMetadata>,
-  originalFileWithExif?: File | Blob
-): Promise<Blob> {
-  if (!['image/jpeg', 'image/jpg'].includes(file.type)) {
-    throw new Error('Geotag writing is currently only fully supported for JPEG/JPG formats.');
-  }
-
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      if (!e.target?.result) {
-        return reject(new Error('Failed to read file'));
-      }
-      try {
-        const jpegData = e.target.result as string;
-        
-        let exifObject: any = { '0th': {}, 'Exif': {}, 'GPS': {}, 'Interop': {}, '1st': {}, 'thumbnail': null };
-        
-        // Helper to load and merge EXIF
-        const loadExifData = (dataStr: string) => {
-          try {
-             const loadedExif = piexif.load(dataStr);
-             exifObject = { ...exifObject, ...loadedExif };
-          } catch (err) {
-             console.warn("No existing EXIF found", err);
-          }
-        };
-
-        if (originalFileWithExif) {
-          // If we have an original file (e.g. from before crop), read its EXIF first
-          const origReader = new FileReader();
-          origReader.onload = function(oe) {
-             if (oe.target?.result) {
-                loadExifData(oe.target.result as string);
-                applyEditsAndSave(jpegData, exifObject, coords, edits, resolve, reject);
-             } else {
-                applyEditsAndSave(jpegData, exifObject, coords, edits, resolve, reject);
-             }
-          };
-          origReader.onerror = () => {
-             applyEditsAndSave(jpegData, exifObject, coords, edits, resolve, reject);
-          };
-          origReader.readAsDataURL(originalFileWithExif);
-        } else {
-          loadExifData(jpegData);
-          applyEditsAndSave(jpegData, exifObject, coords, edits, resolve, reject);
-        }
-
-      } catch (error) {
-        reject(error);
-      }
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
+const blobToDataUrl = (b: Blob) =>
+  new Promise<string>((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result as string);
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(b);
   });
+
+/**
+ * Copies the EXIF block of `source` (a JPEG) into `target` (a JPEG re-encoded by the
+ * photo editor), so cropping or adjusting a photo keeps its camera, date and lens data.
+ * The editor already drew the pixels upright, so Orientation is reset to 1, and the old
+ * thumbnail and pixel dimensions (which no longer match) are removed.
+ * Returns `target` unchanged if the source has no readable EXIF.
+ */
+export async function copyJpegExif(source: Blob, target: Blob): Promise<Blob> {
+  try {
+    const exif = piexif.load(await blobToDataUrl(source));
+    exif['0th'] = { ...(exif['0th'] || {}), [piexif.ImageIFD.Orientation]: 1 };
+    if (exif.Exif) {
+      delete exif.Exif[piexif.ExifIFD.PixelXDimension];
+      delete exif.Exif[piexif.ExifIFD.PixelYDimension];
+    }
+    exif['1st'] = {};
+    (exif as any).thumbnail = null;
+    const out = piexif.insert(piexif.dump(exif), await blobToDataUrl(target));
+    const bin = atob(out.split(',')[1]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: 'image/jpeg' });
+  } catch {
+    return target;
+  }
 }
 
-function applyEditsAndSave(
-  jpegData: string, 
-  exifObject: any, 
-  coords: GeoCoordinates, 
-  edits: Partial<ImageMetadata> | undefined,
-  resolve: (value: Blob | PromiseLike<Blob>) => void,
-  reject: (reason?: any) => void
-) {
-  try {
-    const latRef = coords.lat >= 0 ? "N" : "S";
-    const lngRef = coords.lng >= 0 ? "E" : "W";
-
-    exifObject.GPS = {
-      ...exifObject.GPS,
-      [piexif.GPSIFD.GPSLatitudeRef]: latRef,
-      [piexif.GPSIFD.GPSLatitude]: degToDmsRational(coords.lat),
-      [piexif.GPSIFD.GPSLongitudeRef]: lngRef,
-      [piexif.GPSIFD.GPSLongitude]: degToDmsRational(coords.lng),
-      [piexif.GPSIFD.GPSVersionID]: [2, 2, 0, 0],
-    };
-
-    if (edits) {
-      if (edits.cameraMake !== undefined) {
-         exifObject['0th'][piexif.ImageIFD.Make] = edits.cameraMake;
-      }
-      if (edits.cameraModel !== undefined) {
-         exifObject['0th'][piexif.ImageIFD.Model] = edits.cameraModel;
-      }
-      if (edits.dateTaken !== undefined) {
-         // EXIF expects 'YYYY:MM:DD HH:MM:SS'
-         const d = new Date(edits.dateTaken);
-         if (!isNaN(d.getTime())) {
-            const pad = (n: number) => n.toString().padStart(2, '0');
-            const exifDate = `${d.getFullYear()}:${pad(d.getMonth()+1)}:${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-            exifObject['Exif'][piexif.ExifIFD.DateTimeOriginal] = exifDate;
-            exifObject['Exif'][piexif.ExifIFD.DateTimeDigitized] = exifDate;
-            exifObject['0th'][piexif.ImageIFD.DateTime] = exifDate;
-         }
-      }
-    }
-
-    const exifBytes = piexif.dump(exifObject);
-    const newJpegData = piexif.insert(exifBytes, jpegData);
-    
-    // Convert base64 DataURL block back to Blob
-    const parts = newJpegData.split(',');
-    const binary = atob(parts[1]);
-    const array = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) {
-      array[i] = binary.charCodeAt(i);
-    }
-
-    const newBlob = new Blob([array], { type: 'image/jpeg' });
-    resolve(newBlob);
-  } catch (err) {
-    reject(err);
-  }
+/** EXIF date text ("YYYY:MM:DD HH:MM:SS") in the photo's own local time. */
+export function exifDateString(value: Date | string | undefined): string | undefined {
+  if (!value) return undefined;
+  if (typeof value === 'string' && /^\d{4}:\d{2}:\d{2} \d{2}:\d{2}:\d{2}$/.test(value)) return value;
+  const d = value instanceof Date ? value : new Date(value);
+  if (isNaN(d.getTime())) return undefined;
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}:${p(d.getMonth() + 1)}:${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
 }

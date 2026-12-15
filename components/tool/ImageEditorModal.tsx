@@ -451,6 +451,13 @@ export default function ImageEditorModal({ file, onClose, onSave, d = {}, global
     // 2. Crop from the full unscaled canvas using scaled crop coordinates
     cropCanvas.width = cropWidth * scaleX * enhanceScale;
     cropCanvas.height = cropHeight * scaleY * enhanceScale;
+    // Keep PNG/WebP (and their transparency) as they are; everything else becomes JPEG,
+    // which has no alpha, so give it a white background instead of black.
+    const outType = file?.type === 'image/png' || file?.type === 'image/webp' ? file.type : 'image/jpeg';
+    if (outType === 'image/jpeg') {
+      cropCtx.fillStyle = '#ffffff';
+      cropCtx.fillRect(0, 0, cropCanvas.width, cropCanvas.height);
+    }
     cropCtx.drawImage(
       fullCanvas,
       cropX * scaleX * enhanceScale,
@@ -470,7 +477,7 @@ export default function ImageEditorModal({ file, onClose, onSave, d = {}, global
         const previewUrl = URL.createObjectURL(blob);
         onSave(blob, previewUrl, localMeta, fileName);
       }
-    }, 'image/jpeg', exportQuality);
+    }, outType, outType === 'image/png' ? undefined : exportQuality);
   };
 
   if (!file) return null;
