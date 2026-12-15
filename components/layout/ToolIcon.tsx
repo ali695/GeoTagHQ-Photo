@@ -1,4 +1,4 @@
-import { MapPin, ScanSearch, Eraser, FileImage, Minimize2, Crosshair, Type, Repeat, LocateFixed, Scaling, FileText, Gauge } from 'lucide-react';
+import { MapPin, ScanSearch, Eraser, FileImage, Minimize2, Crosshair, Type, Repeat, LocateFixed, Scaling, FileText, Gauge, FileOutput, Combine, Scissors, Signature, Wand2, Crop, RotateCw, FlipHorizontal2, QrCode, CircleDot } from 'lucide-react';
 import type { ToolIcon as ToolIconName } from '@/lib/tools';
 
 const ICONS = {
@@ -14,6 +14,16 @@ const ICONS = {
   scaling: Scaling,
   fileText: FileText,
   gauge: Gauge,
+  pdfImage: FileOutput,
+  merge: Combine,
+  scissors: Scissors,
+  signature: Signature,
+  wand: Wand2,
+  crop: Crop,
+  rotate: RotateCw,
+  flip: FlipHorizontal2,
+  qr: QrCode,
+  radius: CircleDot,
 } as const;
 
 export default function ToolIcon({ name, className }: { name: ToolIconName; className?: string }) {

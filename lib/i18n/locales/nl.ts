@@ -88,6 +88,8 @@ const nl: ToolLocale = {
     catLocation: 'Locatie en metadata',
     catConvert: 'Afbeeldingen omzetten',
     catOptimize: 'Optimaliseren en SEO',
+    catPdf: 'PDF-tools',
+    catEdit: 'Bewerken en maken',
     homeTitle: 'Gratis fototools voor locatie, metadata en afbeeldingen',
     homeMeta: 'Gratis fototools: foto’s geotaggen, EXIF-gegevens bekijken en verwijderen, zien waar een foto is gemaakt, HEIC en WebP omzetten en afbeeldingen verkleinen.',
     homeSub: 'Geotag foto’s, bekijk en verwijder EXIF-gegevens, zie waar een foto is gemaakt, zet HEIC en WebP om en verklein afbeeldingen. Gratis, zonder account en grotendeels in je browser.',

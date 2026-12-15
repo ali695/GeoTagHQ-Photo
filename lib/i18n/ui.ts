@@ -17,6 +17,8 @@ export const UI_EN = {
   catLocation: 'Location & metadata',
   catConvert: 'Convert images',
   catOptimize: 'Optimize & SEO',
+  catPdf: 'PDF tools',
+  catEdit: 'Edit & create',
   homeTitle: 'Free photo tools for location, metadata and images',
   homeMeta: 'Free online photo tools: geotag photos, view and remove EXIF data, find where a photo was taken, convert HEIC and WebP, and compress images.',
   homeSub: 'Geotag photos, view and remove EXIF data, find where a photo was taken, convert HEIC and WebP, and compress images. Free, no sign-up, and most tools run in your browser.',

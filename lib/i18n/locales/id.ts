@@ -88,6 +88,8 @@ const id: ToolLocale = {
     catLocation: 'Lokasi dan metadata',
     catConvert: 'Ubah format gambar',
     catOptimize: 'Optimasi dan SEO',
+    catPdf: 'Alat PDF',
+    catEdit: 'Edit dan buat',
     homeTitle: 'Alat foto gratis untuk lokasi, metadata, dan gambar',
     homeMeta: 'Alat foto gratis: tambah geotag, lihat dan hapus data EXIF, cari tahu di mana foto diambil, ubah HEIC dan WebP, serta kompres gambar.',
     homeSub: 'Tambahkan lokasi ke foto, lihat dan hapus data EXIF, cari tahu di mana foto diambil, ubah HEIC dan WebP, serta kompres gambar. Gratis, tanpa daftar, dan sebagian besar berjalan di browser.',

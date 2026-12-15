@@ -88,6 +88,8 @@ const it: ToolLocale = {
     catLocation: 'Posizione e metadati',
     catConvert: 'Convertire immagini',
     catOptimize: 'Ottimizzare e SEO',
+    catPdf: 'Strumenti PDF',
+    catEdit: 'Modifica e crea',
     homeTitle: 'Strumenti foto gratuiti per posizione, metadati e immagini',
     homeMeta: 'Strumenti foto gratuiti: geotaggare foto, vedere e rimuovere dati EXIF, scoprire dove è stata scattata una foto, convertire HEIC e WebP e comprimere immagini.',
     homeSub: 'Aggiungi la posizione alle foto, vedi e rimuovi i dati EXIF, scopri dove è stata scattata una foto, converti HEIC e WebP e comprimi immagini. Gratis, senza registrazione, quasi tutto nel browser.',

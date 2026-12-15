@@ -88,6 +88,8 @@ const fr: ToolLocale = {
     catLocation: 'Localisation et métadonnées',
     catConvert: 'Convertir des images',
     catOptimize: 'Optimiser et SEO',
+    catPdf: 'Outils PDF',
+    catEdit: 'Modifier et créer',
     homeTitle: 'Outils photo gratuits : localisation, métadonnées et images',
     homeMeta: 'Outils photo gratuits : géolocaliser des photos, voir et supprimer les données EXIF, trouver où une photo a été prise, convertir HEIC et WebP, compresser des images.',
     homeSub: 'Géolocalisez vos photos, consultez et supprimez les données EXIF, retrouvez où une photo a été prise, convertissez HEIC et WebP et compressez vos images. Gratuit, sans inscription, et presque tout se passe dans votre navigateur.',

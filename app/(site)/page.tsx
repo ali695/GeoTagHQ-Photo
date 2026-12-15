@@ -2,14 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight, Cpu, ShieldCheck, Zap, Check, X, Plus, Building2, Home as HomeIcon, Camera, Megaphone, Lock, Globe2, Layers, BadgeCheck, MapPin,
-  Languages, MousePointerClick, Upload, Download, Smartphone, Server, Sparkles, Star,
+  Languages, MousePointerClick, Upload, Download, Smartphone, Server, Sparkles, Star, FileText, Wand2,
 } from 'lucide-react';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import ToolIcon from '@/components/layout/ToolIcon';
 import ToolFinder from '@/components/home/ToolFinder';
 import HomeVisual from '@/components/home/HomeVisual';
-import { CATEGORY_LABEL, FORMAT_LABEL, TOOLS, isPair, toolById, type ToolCategory, type ToolEntry } from '@/lib/tools';
+import { CATEGORIES, CATEGORY_LABEL, FORMAT_LABEL, TOOLS, isPair, toolById, type ToolCategory, type ToolEntry } from '@/lib/tools';
 import NumberTicker from '@/components/motion/NumberTicker';
 import DottedWorld, { type Pin } from '@/components/home/DottedWorld';
 import { LANGUAGES } from '@/lib/constants';
@@ -42,12 +42,16 @@ const TONE: Record<ToolCategory, { icon: string; soft: string; text: string; rin
   location: { icon: 'from-blue-500 to-indigo-600 shadow-blue-500/30', soft: 'bg-blue-50', text: 'text-blue-700', ring: 'hover:border-blue-300' },
   convert: { icon: 'from-sky-500 to-cyan-600 shadow-sky-500/30', soft: 'bg-sky-50', text: 'text-sky-700', ring: 'hover:border-sky-300' },
   optimize: { icon: 'from-violet-500 to-fuchsia-600 shadow-violet-500/30', soft: 'bg-violet-50', text: 'text-violet-700', ring: 'hover:border-violet-300' },
+  pdf: { icon: 'from-rose-500 to-red-600 shadow-rose-500/30', soft: 'bg-rose-50', text: 'text-rose-700', ring: 'hover:border-rose-300' },
+  edit: { icon: 'from-emerald-500 to-teal-600 shadow-emerald-500/30', soft: 'bg-emerald-50', text: 'text-emerald-700', ring: 'hover:border-emerald-300' },
 };
 
 const CATEGORY_INTRO: Record<ToolCategory, string> = {
   location: 'Add, read, find and remove the location and metadata hidden inside your photos.',
   convert: 'Change image formats right in your browser, including iPhone HEIC photos.',
   optimize: 'Make images lighter so pages load faster and uploads go through.',
+  pdf: 'Convert, merge, split and sign PDFs without uploading them anywhere.',
+  edit: 'Remove backgrounds, crop, rotate and flip photos, and make QR codes.',
 };
 
 /** Tools that send something to our server; everything else runs fully in the browser. */
@@ -58,6 +62,7 @@ const SERVER_NOTE: Record<string, string> = {
   'ai-alt-text': 'Sends the image to an AI model',
   'tiff-to-jpg': 'Most browsers can’t read TIFF, so it is decoded on our server',
   'tiff-to-png': 'Most browsers can’t read TIFF, so it is decoded on our server',
+  'radius-map': 'Sends only the place you search, nothing is stored',
 };
 
 const POPULAR_SMALL = ['jpg-to-pdf', 'heic-to-jpg', 'image-resizer', 'compress-to-100kb'];
@@ -432,7 +437,7 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHead eyebrow="All tools" title={`${TOOLS.length} free tools, grouped by job`} sub="Pick what you want to do. Every tool is free, with no limits on the browser-based ones." />
             <div className="space-y-6">
-              {(['location', 'convert', 'optimize'] as ToolCategory[]).map((cat) => {
+              {CATEGORIES.map((cat) => {
                 const list = featured.filter((t) => t.category === cat);
                 if (!list.length) return null;
                 const tone = TONE[cat];
@@ -440,7 +445,7 @@ export default function Home() {
                   <div key={cat} className="grid gap-6 rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50/80 p-6 md:p-8 lg:grid-cols-[250px_1fr] lg:gap-10">
                     <div>
                       <span className={`inline-flex rounded-2xl bg-gradient-to-br p-3 text-white shadow-lg ${tone.icon}`}>
-                        {cat === 'location' ? <MapPin className="h-6 w-6" aria-hidden /> : cat === 'convert' ? <Layers className="h-6 w-6" aria-hidden /> : <Zap className="h-6 w-6" aria-hidden />}
+                        {cat === 'location' ? <MapPin className="h-6 w-6" aria-hidden /> : cat === 'convert' ? <Layers className="h-6 w-6" aria-hidden /> : cat === 'pdf' ? <FileText className="h-6 w-6" aria-hidden /> : cat === 'edit' ? <Wand2 className="h-6 w-6" aria-hidden /> : <Zap className="h-6 w-6" aria-hidden />}
                       </span>
                       <h3 className="mt-4 text-2xl font-extrabold text-slate-950">{CATEGORY_LABEL[cat]}</h3>
                       <p className="mt-2 leading-relaxed text-slate-600">{CATEGORY_INTRO[cat]}</p>

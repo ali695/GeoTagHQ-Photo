@@ -3,7 +3,8 @@ import type {NextConfig} from 'next';
 const nextConfig: NextConfig = {
   // Security headers on every response. The CSP allows only what the tools need:
   // Google Maps (script + Places API), OpenStreetMap/Esri tiles (images), Leaflet CSS from unpkg,
-  // and the HEIC decoder (WebAssembly in a blob: worker). Next.js injects inline bootstrap scripts,
+  // the HEIC decoder (WebAssembly in a blob: worker), and the background remover, which downloads
+  // its AI model from Hugging Face (huggingface.co redirects to its *.hf.co CDN). Next.js injects inline bootstrap scripts,
   // so script-src keeps 'unsafe-inline' (nonces would force every page to render dynamically).
   async headers() {
     const isDev = process.env.NODE_ENV !== 'production';
@@ -13,7 +14,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com",
+      "connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://huggingface.co https://*.huggingface.co https://*.hf.co",
       "worker-src 'self' blob:",
       "media-src 'self' blob:",
       "object-src 'none'",
@@ -97,7 +98,13 @@ const nextConfig: NextConfig = {
   },
   output: 'standalone',
   transpilePackages: ['motion'],
-  webpack: (config, {dev}) => {
+  webpack: (config, {dev, isServer}) => {
+    // The background remover (transformers.js) only ever runs in the browser. Keep it out of the
+    // server bundle, and skip its Node-only backends (sharp, onnxruntime-node) in the browser one.
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      ...(isServer ? {'@huggingface/transformers': false} : {sharp$: false, 'onnxruntime-node$': false}),
+    };
     // HMR is disabled in AI Studio via DISABLE_HMR env var.
     // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
     if (dev && process.env.DISABLE_HMR === 'true') {

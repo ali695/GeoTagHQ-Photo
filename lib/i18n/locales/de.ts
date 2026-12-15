@@ -88,6 +88,8 @@ const de: ToolLocale = {
     catLocation: 'Standort & Metadaten',
     catConvert: 'Bilder umwandeln',
     catOptimize: 'Optimieren & SEO',
+    catPdf: 'PDF-Tools',
+    catEdit: 'Bearbeiten & Erstellen',
     homeTitle: 'Kostenlose Foto-Tools für Standort, Metadaten und Bilder',
     homeMeta: 'Kostenlose Foto-Tools: Fotos geotaggen, EXIF-Daten anzeigen und entfernen, Aufnahmeort finden, HEIC und WebP umwandeln, Bilder komprimieren.',
     homeSub: 'Fotos geotaggen, EXIF-Daten anzeigen und entfernen, den Aufnahmeort finden, HEIC und WebP umwandeln und Bilder komprimieren. Kostenlos, ohne Anmeldung – die meisten Tools laufen direkt im Browser.',

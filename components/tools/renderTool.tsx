@@ -8,6 +8,14 @@ import AltTextGenerator from './AltTextGenerator';
 import ImageResizer from './ImageResizer';
 import ImageToPdf from './ImageToPdf';
 import CompressToSize from './CompressToSize';
+import PdfToImage from './pdf/PdfToImage';
+import MergePdf from './pdf/MergePdf';
+import SplitPdf from './pdf/SplitPdf';
+import SignPdf from './pdf/SignPdf';
+import BackgroundRemover from './BackgroundRemover';
+import ImageTransformer from './ImageTransformer';
+import QrCodeGenerator from './QrCodeGenerator';
+import RadiusMap from './RadiusMap';
 import { CONVERTER_PAIRS } from '@/lib/tools';
 
 export default function renderTool(id: string) {
@@ -42,6 +50,28 @@ export default function renderTool(id: string) {
       return <CompressToSize targetKB={100} />;
     case 'compress-to-200kb':
       return <CompressToSize targetKB={200} />;
+    case 'pdf-to-jpg':
+      return <PdfToImage format="jpg" />;
+    case 'pdf-to-png':
+      return <PdfToImage format="png" />;
+    case 'merge-pdf':
+      return <MergePdf />;
+    case 'split-pdf':
+      return <SplitPdf />;
+    case 'sign-pdf':
+      return <SignPdf />;
+    case 'remove-background':
+      return <BackgroundRemover />;
+    case 'crop-image':
+      return <ImageTransformer mode="crop" />;
+    case 'rotate-image':
+      return <ImageTransformer mode="rotate" />;
+    case 'flip-image':
+      return <ImageTransformer mode="flip" />;
+    case 'qr-code-generator':
+      return <QrCodeGenerator />;
+    case 'radius-map':
+      return <RadiusMap />;
     default:
       return null;
   }

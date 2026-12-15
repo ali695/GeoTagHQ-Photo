@@ -88,6 +88,8 @@ const ja: ToolLocale = {
     catLocation: '位置情報・メタデータ',
     catConvert: '画像の変換',
     catOptimize: '最適化・SEO',
+    catPdf: 'PDFツール',
+    catEdit: '編集・作成',
     homeTitle: '位置情報・メタデータ・画像のための無料フォトツール',
     homeMeta: '無料のフォトツール：写真に位置情報を追加、EXIF情報の確認・削除、撮影場所の特定、HEICやWebPの変換、画像の圧縮。',
     homeSub: '写真に位置情報を追加したり、EXIF情報を確認・削除したり、撮影場所を調べたり、HEICやWebPを変換したり、画像を圧縮したりできます。無料・登録不要で、ほとんどのツールはブラウザ内で動きます。',

@@ -1,6 +1,6 @@
 // Builds /llms.txt and /llms-full.txt from the tool registry and page content,
 // so the files always match what the site actually offers.
-import { CATEGORY_LABEL, TOOLS, type ToolCategory } from '@/lib/tools';
+import { CATEGORIES, CATEGORY_LABEL, TOOLS } from '@/lib/tools';
 import { LANGUAGES } from '@/lib/constants';
 import { landingFor } from '@/lib/i18n';
 import { FOUNDER, SITE_URL } from '@/lib/site';
@@ -12,13 +12,15 @@ const SERVER: Record<string, string> = {
   'tiff-to-png': 'TIFF is decoded on our server in most browsers (processed in memory, never stored)',
   'lat-long-finder': 'sends only the searched address to a geocoding service, never a photo',
   'ai-alt-text': 'sends the image to an AI model',
+  'radius-map': 'sends only the searched place name to a geocoding service; the map runs in the browser',
+  'remove-background': 'the AI model runs in the browser (downloaded once from Hugging Face); photos never leave the device',
 };
 const privacy = (id: string) => SERVER[id] || 'runs entirely in the browser; files never leave the device';
 const url = (path: string) => `${SITE_URL}${path}`;
 
 const INTRO = `# PinPixl
 
-> PinPixl is a free set of online photo tools: add GPS location to photos (geotagging), view and remove EXIF metadata, find where a photo was taken, get coordinates for an address, convert HEIC, WebP, AVIF, PNG, JPG and SVG, and compress images. No sign-up, no watermark, no paid plan. Most tools run entirely in the visitor's browser.
+> PinPixl is a free set of online photo tools: add GPS location to photos (geotagging), view and remove EXIF metadata, find where a photo was taken, get coordinates for an address, convert HEIC, WebP, AVIF, PNG, JPG and SVG, compress images, convert, merge, split and sign PDFs, remove image backgrounds with in-browser AI, crop, rotate and flip photos, make QR codes, and draw radius maps. No sign-up, no watermark, no paid plan. Most tools run entirely in the visitor's browser.
 
 Key facts:
 - ${TOOLS.length} free tools, available in ${LANGUAGES.length} languages, each written natively (not machine-translated).
@@ -28,8 +30,7 @@ Key facts:
 - Designed and developed by ${FOUNDER.name}, an SEO specialist who also builds browser extensions and SEO tools (${FOUNDER.linkedin}). About: ${SITE_URL}/about`;
 
 export function llmsTxt(): string {
-  const cats: ToolCategory[] = ['location', 'convert', 'optimize'];
-  const sections = cats.map((c) => {
+  const sections = CATEGORIES.map((c) => {
     const list = TOOLS.filter((t) => t.category === c);
     if (!list.length) return '';
     return `## ${CATEGORY_LABEL[c]}\n${list.map((t) => `- [${t.name}](${url(t.path)}): ${t.desc}. Privacy: ${privacy(t.id)}.`).join('\n')}`;

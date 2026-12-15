@@ -11,3 +11,6 @@ coverage/
 
 # Hallmark audit records and screenshots
 .hallmark/
+
+# Runtime assets copied from node_modules by scripts/copy-vendor.mjs
+public/vendor/

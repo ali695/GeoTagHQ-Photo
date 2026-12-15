@@ -88,6 +88,8 @@ const ko: ToolLocale = {
     catLocation: '위치 정보·메타데이터',
     catConvert: '이미지 변환',
     catOptimize: '최적화·SEO',
+    catPdf: 'PDF 도구',
+    catEdit: '편집·만들기',
     homeTitle: '위치 정보·메타데이터·이미지를 위한 무료 사진 도구',
     homeMeta: '무료 사진 도구: 사진에 위치 추가, EXIF 확인·삭제, 촬영 장소 찾기, HEIC·WebP 변환, 이미지 용량 줄이기.',
     homeSub: '사진에 위치를 넣고, EXIF를 확인하거나 지우고, 사진을 찍은 장소를 찾고, HEIC와 WebP를 변환하고, 이미지 용량을 줄여 보세요. 무료이고 가입이 필요 없으며 대부분 브라우저에서 바로 동작합니다.',

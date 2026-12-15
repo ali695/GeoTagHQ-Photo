@@ -61,6 +61,8 @@ export default async function LocalizedHome({ params }: Props) {
     ['location', ui.catLocation],
     ['convert', ui.catConvert],
     ['optimize', ui.catOptimize],
+    ['pdf', ui.catPdf],
+    ['edit', ui.catEdit],
   ];
   const geotagHref = pathFor(lang, '/free-geo-tagging-tool');
 

@@ -89,6 +89,8 @@ const tr: ToolLocale = {
     catLocation: 'Konum ve meta veri',
     catConvert: 'Görsel dönüştürme',
     catOptimize: 'Optimizasyon ve SEO',
+    catPdf: 'PDF araçları',
+    catEdit: 'Düzenle ve oluştur',
     homeTitle: 'Konum, meta veri ve görseller için ücretsiz fotoğraf araçları',
     homeMeta: 'Ücretsiz fotoğraf araçları: fotoğrafa konum ekleme, EXIF verilerini görme ve silme, fotoğrafın çekildiği yeri bulma, HEIC ve WebP dönüştürme, resim küçültme.',
     homeSub: 'Fotoğraflara konum ekleyin, EXIF verilerini görün ve silin, bir fotoğrafın nerede çekildiğini bulun, HEIC ve WebP dönüştürün, görselleri küçültün. Ücretsiz, üyeliksiz ve çoğu araç tarayıcınızda çalışır.',

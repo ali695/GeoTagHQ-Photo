@@ -4,7 +4,7 @@ import { ChevronDown, Menu, ArrowRight, MapPin, Repeat, Sparkles } from 'lucide-
 import { LanguageSwitcher } from './LanguageSwitcher';
 import ToolIcon from './ToolIcon';
 import HeaderShell from './HeaderShell';
-import { isPair, toolHref, uiStrings, type ToolCategory, type ToolEntry } from '@/lib/tools';
+import { CATEGORIES, isPair, toolHref, uiStrings, type ToolCategory, type ToolEntry } from '@/lib/tools';
 import { getMessages } from '@/lib/messages';
 import { availableTools, getUi, toolText, TOOL_LANGS } from '@/lib/i18n';
 
@@ -12,6 +12,8 @@ const TONE: Record<ToolCategory, string> = {
   location: 'from-blue-500 to-indigo-600 shadow-blue-500/30',
   convert: 'from-sky-500 to-cyan-600 shadow-sky-500/30',
   optimize: 'from-violet-500 to-fuchsia-600 shadow-violet-500/30',
+  pdf: 'from-rose-500 to-red-600 shadow-rose-500/30',
+  edit: 'from-emerald-500 to-teal-600 shadow-emerald-500/30',
 };
 
 // Server component. Menus open on hover/focus with CSS and the mobile menu uses
@@ -28,11 +30,11 @@ export default async function Header({ lang = 'en', messages }: { lang?: string;
   const home = hasHub ? (lang === 'en' ? '/' : `/${lang}`) : toolLink;
   const faqHref = lang === 'en' ? '/#faq' : `${toolLink}#faq`;
 
-  const CATEGORY_LABEL: Record<ToolCategory, string> = { location: ui2.catLocation, convert: ui2.catConvert, optimize: ui2.catOptimize };
+  const CATEGORY_LABEL: Record<ToolCategory, string> = { location: ui2.catLocation, convert: ui2.catConvert, optimize: ui2.catOptimize, pdf: ui2.catPdf, edit: ui2.catEdit };
   const all = availableTools(lang);
   const menuTools = all.filter((t) => t.inMenu && t.id !== 'geotag');
   const converters = all.filter(isPair);
-  const categories = (['location', 'convert', 'optimize'] as ToolCategory[])
+  const categories = CATEGORIES
     .map((c) => ({ c, items: menuTools.filter((t) => t.category === c) }))
     .filter((g) => g.items.length > 0);
   const label = (t: ToolEntry) => toolText(t, lang, { name: ui.geotagName, desc: ui.geotagDesc });

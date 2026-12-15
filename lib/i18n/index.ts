@@ -6,6 +6,8 @@ import { converterLanding, IMAGE_CONVERTER_LANDING } from '@/lib/content/convert
 import { EXIF_VIEWER, PHOTO_LOCATION_FINDER, REMOVE_EXIF } from '@/lib/content/metadataTools';
 import { AI_ALT_TEXT, IMAGE_COMPRESSOR, LAT_LONG_FINDER } from '@/lib/content/seoTools';
 import { IMAGE_RESIZER, JPG_TO_PDF, PNG_TO_PDF, compressToLanding } from '@/lib/content/newTools';
+import { MERGE_PDF, PDF_TO_JPG, PDF_TO_PNG, SIGN_PDF, SPLIT_PDF } from '@/lib/content/pdfTools';
+import { CROP_IMAGE, FLIP_IMAGE, QR_CODE_GENERATOR, RADIUS_MAP, REMOVE_BACKGROUND, ROTATE_IMAGE } from '@/lib/content/editTools';
 import { CONVERTER_PAIRS, FORMAT_LABEL, TOOLS, toolById, type ToolEntry } from '@/lib/tools';
 import { UI_EN, type UiDict } from './ui';
 import type { ToolLocale } from './types';
@@ -26,6 +28,17 @@ const EN_LANDINGS: Record<string, Landing> = {
   'compress-to-50kb': compressToLanding(50),
   'compress-to-100kb': compressToLanding(100),
   'compress-to-200kb': compressToLanding(200),
+  'pdf-to-jpg': PDF_TO_JPG,
+  'pdf-to-png': PDF_TO_PNG,
+  'merge-pdf': MERGE_PDF,
+  'split-pdf': SPLIT_PDF,
+  'sign-pdf': SIGN_PDF,
+  'remove-background': REMOVE_BACKGROUND,
+  'crop-image': CROP_IMAGE,
+  'rotate-image': ROTATE_IMAGE,
+  'flip-image': FLIP_IMAGE,
+  'qr-code-generator': QR_CODE_GENERATOR,
+  'radius-map': RADIUS_MAP,
 };
 
 export const locale = (lang: string): ToolLocale | undefined => TOOL_LOCALES[lang];

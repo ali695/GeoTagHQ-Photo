@@ -6,6 +6,10 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export default defineConfig([{
-    extends: [...next],
-}]);
+export default defineConfig([
+    // Third-party runtime files copied from node_modules by scripts/copy-vendor.mjs.
+    { ignores: ["public/vendor/**"] },
+    {
+        extends: [...next],
+    },
+]);

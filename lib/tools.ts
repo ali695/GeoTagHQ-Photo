@@ -2,8 +2,13 @@
 // "More free tools" sections all read from this list.
 import { AI_ENABLED } from './features';
 
-export type ToolIcon = 'mapPin' | 'scan' | 'eraser' | 'fileImage' | 'minimize' | 'crosshair' | 'type' | 'repeat' | 'locate' | 'scaling' | 'fileText' | 'gauge';
-export type ToolCategory = 'convert' | 'location' | 'optimize';
+export type ToolIcon =
+  | 'mapPin' | 'scan' | 'eraser' | 'fileImage' | 'minimize' | 'crosshair' | 'type' | 'repeat' | 'locate' | 'scaling' | 'fileText' | 'gauge'
+  | 'pdfImage' | 'merge' | 'scissors' | 'signature' | 'wand' | 'crop' | 'rotate' | 'flip' | 'qr' | 'radius';
+export type ToolCategory = 'convert' | 'location' | 'optimize' | 'pdf' | 'edit';
+
+/** Display order of the categories in menus, the homepage and llms.txt. */
+export const CATEGORIES: ToolCategory[] = ['pdf', 'edit', 'convert', 'location', 'optimize'];
 
 export type ToolEntry = {
   id: string;
@@ -34,6 +39,17 @@ const ALL_TOOLS: ToolEntry[] = [
   { id: 'photo-location-finder', path: '/photo-location-finder', icon: 'locate', category: 'location', name: 'Photo Location Finder', desc: 'Find where a photo was taken on a map', inMenu: true },
   { id: 'remove-exif', path: '/remove-exif-data', icon: 'eraser', category: 'location', name: 'Remove EXIF Data', desc: 'Strip GPS location and metadata from photos', inMenu: true },
   { id: 'lat-long-finder', path: '/lat-long-finder', icon: 'crosshair', category: 'location', name: 'Lat Long Finder', desc: 'Get coordinates for any address', inMenu: true },
+  { id: 'radius-map', path: '/radius-map', icon: 'radius', category: 'location', name: 'Radius Map', desc: 'Draw a radius in miles or km around any place', inMenu: true },
+  { id: 'pdf-to-jpg', path: '/pdf-to-jpg', icon: 'pdfImage', category: 'pdf', name: 'PDF to JPG', desc: 'Turn PDF pages into JPG images', inMenu: true },
+  { id: 'pdf-to-png', path: '/pdf-to-png', icon: 'pdfImage', category: 'pdf', name: 'PDF to PNG', desc: 'Save PDF pages as sharp PNG images' },
+  { id: 'merge-pdf', path: '/merge-pdf', icon: 'merge', category: 'pdf', name: 'Merge PDF', desc: 'Combine several PDFs into one file', inMenu: true },
+  { id: 'split-pdf', path: '/split-pdf', icon: 'scissors', category: 'pdf', name: 'Split PDF', desc: 'Extract pages or split a PDF into files', inMenu: true },
+  { id: 'sign-pdf', path: '/sign-pdf', icon: 'signature', category: 'pdf', name: 'Sign PDF', desc: 'Draw, type or upload a signature and add it to a PDF', inMenu: true },
+  { id: 'remove-background', path: '/remove-background', icon: 'wand', category: 'edit', name: 'Background Remover', desc: 'Remove the background from a photo with AI', inMenu: true },
+  { id: 'crop-image', path: '/crop-image', icon: 'crop', category: 'edit', name: 'Crop Image', desc: 'Crop to 1:1, 16:9, 4:5 or any size', inMenu: true },
+  { id: 'rotate-image', path: '/rotate-image', icon: 'rotate', category: 'edit', name: 'Rotate Image', desc: 'Turn photos 90°, 180° or any angle' },
+  { id: 'flip-image', path: '/flip-image', icon: 'flip', category: 'edit', name: 'Flip Image', desc: 'Mirror a photo horizontally or vertically' },
+  { id: 'qr-code-generator', path: '/qr-code-generator', icon: 'qr', category: 'edit', name: 'QR Code Generator', desc: 'Free QR codes for links, Wi-Fi and contacts', inMenu: true },
   { id: 'image-converter', path: '/image-converter', icon: 'repeat', category: 'convert', name: 'Image Converter', desc: 'Convert HEIC, WebP, PNG, JPG, AVIF, GIF, BMP, TIFF and SVG', inMenu: true },
   ...CONVERTER_PAIRS.map(([from, to]): ToolEntry => ({
     id: `${from}-to-${to}`,
@@ -67,6 +83,8 @@ export const CATEGORY_LABEL: Record<ToolCategory, string> = {
   location: 'Location & metadata',
   convert: 'Convert images',
   optimize: 'Optimize & SEO',
+  pdf: 'PDF tools',
+  edit: 'Edit & create',
 };
 
 export const toolById = (id: string) => TOOLS.find((t) => t.id === id);
