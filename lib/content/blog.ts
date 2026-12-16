@@ -1,6 +1,7 @@
 // Blog articles (English). Inline links use [text](/path); **text** is bold.
 // Keep claims verifiable: no invented statistics, hedge anything platforms may change.
 import { AI_POSTS } from './blog-ai';
+import { MCP_POSTS } from './blog-mcp';
 
 export type BlogSection = {
   title: string;
@@ -16,7 +17,7 @@ export type BlogPost = {
   title: string;
   metaTitle: string;
   description: string;
-  category: 'AI & photos' | 'Privacy' | 'Guides';
+  category: 'AI & photos' | 'Privacy' | 'Guides' | 'AI connectors';
   published: string; // YYYY-MM-DD
   updated: string;
   /** 2–4 sentence direct answer shown first (for readers and answer engines). */
@@ -421,6 +422,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     tools: ['compress-to-20kb', 'compress-to-50kb', 'image-resizer'],
   },
+  ...MCP_POSTS,
 ];
 
 export const postBySlug = (slug: string) => BLOG_POSTS.find((p) => p.slug === slug);

@@ -8,7 +8,7 @@ import { FOUNDER, OG_IMAGE, SITE_URL } from '@/lib/site';
 
 const TITLE = 'PinPixl Blog – Photo Privacy, Metadata and AI Guides';
 const DESC =
-  'Practical guides on photo location data, EXIF metadata, AI image geolocation, Content Credentials and getting images ready for upload, written by SEO specialist Ali Haider.';
+  'Practical guides on photo location data, EXIF metadata, AI image geolocation, Content Credentials and getting images ready for upload, plus connecting AI assistants to WordPress and SEO data, written by SEO specialist Ali Haider.';
 const URL = `${SITE_URL}/blog`;
 
 export const metadata: Metadata = {
@@ -62,7 +62,7 @@ export default function BlogIndex() {
             </p>
             <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">The PinPixl Blog</h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
-              Clear answers about photo location data, metadata, AI and images, so you know what your photos reveal and how to fix it.
+              Clear answers about photo location data, metadata, AI and images, and about connecting AI assistants to WordPress and your SEO data.
             </p>
           </div>
         </section>

@@ -41,7 +41,9 @@ export default async function BlogPostPage({ params }: Props) {
   if (!p) notFound();
   const url = `${SITE_URL}/blog/${p.slug}`;
   const tools = p.tools.map(toolById).filter((t): t is NonNullable<typeof t> => !!t);
-  const more = BLOG_POSTS.filter((x) => x.slug !== p.slug).slice(0, 3);
+  // Related reading: same topic first, then the rest.
+  const others = BLOG_POSTS.filter((x) => x.slug !== p.slug);
+  const more = [...others.filter((x) => x.category === p.category), ...others.filter((x) => x.category !== p.category)].slice(0, 3);
   const words = [
     p.answer, ...p.takeaways, ...p.intro,
     ...p.sections.flatMap((s) => [s.title, ...(s.paragraphs || []), ...(s.bullets || []), ...(s.steps || []), s.tip || '']),
