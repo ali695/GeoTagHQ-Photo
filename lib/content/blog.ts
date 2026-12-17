@@ -8,6 +8,10 @@ export type BlogSection = {
   paragraphs?: string[];
   bullets?: string[];
   steps?: string[];
+  /** Optional comparison table, shown after the lists. Cells support the same markup. */
+  table?: { head: string[]; rows: string[][] };
+  /** Optional code or config snippet, shown as-is. */
+  code?: { label: string; text: string };
   /** Optional call-out box at the end of the section. */
   tip?: string;
 };

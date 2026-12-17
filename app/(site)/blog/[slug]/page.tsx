@@ -46,7 +46,7 @@ export default async function BlogPostPage({ params }: Props) {
   const more = [...others.filter((x) => x.category === p.category), ...others.filter((x) => x.category !== p.category)].slice(0, 3);
   const words = [
     p.answer, ...p.takeaways, ...p.intro,
-    ...p.sections.flatMap((s) => [s.title, ...(s.paragraphs || []), ...(s.bullets || []), ...(s.steps || []), s.tip || '']),
+    ...p.sections.flatMap((s) => [s.title, ...(s.paragraphs || []), ...(s.bullets || []), ...(s.steps || []), ...(s.table ? [...s.table.head, ...s.table.rows.flat()] : []), s.code?.text || '', s.tip || '']),
     ...p.faqs.flatMap((f) => [f.q, f.a]),
   ].join(' ').split(/\s+/).length;
   const minutes = Math.max(3, Math.round(words / 200));
@@ -150,6 +150,26 @@ export default async function BlogPostPage({ params }: Props) {
                   <ol className="list-decimal space-y-2.5 ps-6 marker:font-bold marker:text-blue-600">
                     {s.steps.map((x) => <li key={x}><RichText text={x} /></li>)}
                   </ol>
+                )}
+                {s.table && (
+                  <div className="overflow-x-auto rounded-2xl ring-1 ring-slate-200">
+                    <table className="w-full min-w-[36rem] text-left text-[15px] leading-relaxed">
+                      <thead className="bg-slate-50 text-slate-900">
+                        <tr>{s.table.head.map((h) => <th key={h} scope="col" className="px-4 py-3 font-bold">{h}</th>)}</tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100">
+                        {s.table.rows.map((r) => (
+                          <tr key={r.join('|')}>{r.map((c, j) => <td key={j} className="px-4 py-3 align-top"><RichText text={c} /></td>)}</tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {s.code && (
+                  <figure>
+                    <figcaption className="mb-2 text-sm font-semibold text-slate-500">{s.code.label}</figcaption>
+                    <pre className="overflow-x-auto rounded-2xl bg-slate-950 p-4 font-mono text-[13.5px] leading-relaxed text-slate-100"><code>{s.code.text}</code></pre>
+                  </figure>
                 )}
                 {s.tip && (
                   <p className="flex gap-3 rounded-2xl bg-amber-50 p-4 text-[15px] leading-relaxed text-amber-900 ring-1 ring-amber-200">
