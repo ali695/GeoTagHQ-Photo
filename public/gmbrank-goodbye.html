@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="GMBrank is removed from your browser. What happened to your data, and fixes for common problems.">
+  <title>GMBrank is removed</title>
+  <style>
+    /* Hallmark · checked: 2026-12-18 · genre: modern-minimal · theme: brand (GMBrank tokens, same as pages.css)
+     * shape: letter · hero: the one sentence that matters (your data is already gone)
+     * critique: a short goodbye that answers the two questions people have after removing an extension */
+    :root {
+      color-scheme: light;
+      --bg: #f6f5f1; --surface: #fdfcf9; --fg: #1f2a2b; --muted: #566261; --line: #e2dfd6;
+      --brand: #0e6b64; --brand-strong: #0a5550; --brand-soft: #e1eeeb; --brand-ink: #134a45; --on-brand: #ffffff;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: clip; }
+    body { margin: 0; font: 16px/1.6 var(--font); color: var(--fg); background: var(--bg); }
+    img { max-width: 100%; }
+    a { color: var(--brand); }
+    a:hover { color: var(--brand-strong); }
+    a:active { color: var(--brand-ink); }
+    a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    .top { background: var(--surface); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+    .brand { font-weight: 800; color: var(--brand); font-size: 18px; }
+    h1, h2 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+    h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.15; margin: 48px 0 12px; }
+    h2 { font-size: 18px; margin: 0 0 8px; }
+    .lead { font-size: 19px; color: var(--muted); margin: 0 0 32px; max-width: 34em; }
+    .done { background: var(--brand-soft); color: var(--brand-ink); border-radius: 12px; padding: 16px 20px; margin: 0 0 16px; font-weight: 600; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; margin: 16px 0; }
+    .card ul { padding-left: 24px; margin: 8px 0 0; }
+    .card li { margin: 8px 0; color: var(--muted); }
+    .card li b { color: var(--fg); }
+    .card p { margin: 8px 0 0; }
+    .muted { color: var(--muted); }
+    /* "Why did you remove it?" form */
+    .why[hidden] { display: none; }
+    .why fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+    .why legend { font-size: 18px; font-weight: 700; padding: 0; margin: 0 0 4px; }
+    .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+    .opt { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); cursor: pointer; font-size: 15px; line-height: 1.4; transition: border-color .15s, background-color .15s; }
+    .opt:hover { border-color: var(--brand); }
+    .opt:active { transform: translateY(1px); }
+    .opt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-ink); }
+    .opt:has(input:disabled) { cursor: default; background: var(--line); color: var(--muted); border-color: var(--line); transform: none; }
+    .box { flex: none; position: relative; width: 20px; height: 20px; margin-top: 1px; border: 2px solid var(--muted); border-radius: 6px; background: var(--surface); transition: background-color .15s, border-color .15s; }
+    .box::after { content: ""; position: absolute; left: 5px; top: 1px; width: 5px; height: 10px; border: solid var(--on-brand); border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
+    .opt input:checked + .box { background: var(--brand); border-color: var(--brand); }
+    .opt input:checked + .box::after { opacity: 1; }
+    .opt input:focus-visible + .box { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .why label.field { display: block; font-weight: 600; font-size: 15px; margin: 0 0 8px; }
+    .why textarea { display: block; width: 100%; min-height: 96px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--fg); font: inherit; font-size: 15px; resize: vertical; }
+    .why textarea:hover { border-color: var(--brand); }
+    .why textarea:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .send { margin-top: 16px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .button { font: inherit; font-weight: 700; background: var(--brand); color: var(--on-brand); border: 2px solid var(--brand); border-radius: 10px; padding: 12px 24px; cursor: pointer; transition: background-color .15s, border-color .15s; }
+    .button:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
+    .button:active { transform: translateY(1px); }
+    .button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .button:disabled { background: var(--line); border-color: var(--line); color: var(--muted); cursor: default; transform: none; }
+    .status { margin: 0; font-size: 15px; color: var(--muted); }
+    .thanks { margin: 0; font-weight: 600; color: var(--brand-ink); }
+    @media (max-width: 560px) { .opts { grid-template-columns: minmax(0, 1fr); } }
+    @media (prefers-reduced-motion: reduce) { .opt, .box, .button { transition: none; } .opt:active, .button:active { transform: none; } }
+    .foot { color: var(--muted); font-size: 13px; text-align: center; margin: 40px 0; }
+  </style>
+</head>
+<body>
+  <header class="top"><div class="wrap"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAACJ0lEQVR4nN2av0rEQBDG8wZ7TyB5Ad/AN/ANfAObcFW0M91hJxYiWAlaWNiIYGER4SpBEA47sRC0VKyujXyQDXHZbLKzM+7lBgYul83u90smO/snSWIxlWepyrOpyrNS5VkV2ctaS2rTahNfrIDoLi9cwicqz55XQGSfQ+PEBjAG8Q3EmMLGHU71CxtbDNXTpH7DYwuh+jTh7Co3DvaqnfOzanZ/V83fXv84/sM5lGEEKBMu4ZdPj9XPcln1GcqgLBdIMMD+zfUg4TYQXBsVAHcy1FBHFAAO8RwQJAA8em6jhpM3wOasYBevDXWLA3CGjmmUUPICCL377bzw/v1lLeP7FLwAQmO/XRcSm8183wUvgNuXhTgA2hADWHx+iAOgDTEAH4OQ7dPjxk1hXQAmaDQAvKjta83jKAA+Yx4qANoQA4AIl2CIgqM/pwKY5VgBXI8d53Q5xDwVoF0PO8DW0aE4ANoQA1COrtQMIWRafQw3j23h6NuFkgBwd6UMdYsDKIaMbDPfDBwEgPlsaFZuG+qizpHJMzIuiBDxQQAawpUb+gzXhq5OsCyr7F5ddI7vbYayuIajbRYA/TSGrgtxLm6xAaiBEx6OtSAxALgrlHCOuz12AFeioySqfwdQHaNW31FmVADb6gVlzScaAPxk/tCIx2+pdsQAdLfK3W3aAMT2gtFlcnebhpdrscU07k2+0W+zrsVG91p8ajCSXfvujz0MiNF8bvMLX4sA8dwNkTQAAAAASUVORK5CYII=" alt="" width="32" height="32"><span class="brand">GMBrank</span></div></header>
+  <main class="wrap">
+    <h1>GMBrank is removed</h1>
+    <p class="lead">Thanks for giving it a try. Here is what happened to your data, and what to do if something went wrong.</p>
+
+    <p class="done">Your browser has already deleted everything GMBrank kept on this computer. If you never used GMBrank AI, nothing about you was stored anywhere else.</p>
+
+    <form class="card why" id="why" hidden>
+      <fieldset>
+        <legend>Why did you remove it?</legend>
+        <p class="muted">Tick any that fit. It takes ten seconds and tells us what to fix.</p>
+        <div class="opts">
+          <label class="opt"><input class="vh" type="checkbox" name="reason" value="didnt-like"><span class="box" aria-hidden="true"></span><span>I didn’t like how it looks or works</span></label>
+          <label class="opt"><input class="vh" type="checkbox" name="reason" value="better-tool"><span class="box" aria-hidden="true"></span><span>I found another tool I like better</span></label>
+          <label class="opt"><input class="vh" type="checkbox" name="reason" value="no-maps"><span class="box" aria-hidden="true"></span><span>It showed nothing on Google Maps</span></label>
+          <label class="opt"><input class="vh" type="checkbox" name="reason" value="broken"><span class="box" aria-hidden="true"></span><span>Something broke or the data looked wrong</span></label>
+          <label class="opt"><input class="vh" type="checkbox" name="reason" value="slow"><span class="box" aria-hidden="true"></span><span>It was too slow</span></label>
+          <label class="opt"><input class="vh" type="checkbox" name="reason" value="one-job"><span class="box" aria-hidden="true"></span><span>I only needed it for one job</span></label>
+          <label class="opt"><input class="vh" type="checkbox" name="reason" value="privacy"><span class="box" aria-hidden="true"></span><span>I’m worried about privacy or permissions</span></label>
+          <label class="opt"><input class="vh" type="checkbox" name="reason" value="other"><span class="box" aria-hidden="true"></span><span>Something else</span></label>
+        </div>
+      </fieldset>
+      <label class="field" for="comment">Anything else you’d like to tell us? (optional)</label>
+      <textarea id="comment" name="comment" maxlength="1000" placeholder="What would have made you keep it?"></textarea>
+      <div class="send">
+        <button class="button" type="submit" disabled>Send feedback</button>
+        <p class="status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <section class="card">
+      <h2>Three things only you can remove</h2>
+      <ul>
+        <li><b>Search Console access</b>, if you connected it: remove GMBrank under <a href="https://myaccount.google.com/connections">Third-party connections</a> in your Google Account.</li>
+        <li><b>Your Gemini API key</b>, if you made one just for GMBrank: delete it in <a href="https://aistudio.google.com/apikey">Google AI Studio</a>.</li>
+        <li><b>Your GMBrank AI account</b>, if you signed in for the free AI drafts: GMBrank’s server keeps only your email address and your monthly draft count, never your drafts. Write to <a href="mailto:malikaliseo12@gmail.com">malikaliseo12@gmail.com</a> to have it deleted, and remove GMBrank under <a href="https://myaccount.google.com/connections">Third-party connections</a>.</li>
+      </ul>
+      <p class="muted">Reports, CSV files and backups you exported stay where you saved them.</p>
+    </section>
+
+    <section class="card">
+      <h2>Removed it because something went wrong?</h2>
+      <ul>
+        <li><b>No GMBrank details under Google Maps results:</b> reload the Maps tab once after installing. If Google changes its pages, GMBrank shows a "!" on its toolbar icon until an update fixes it.</li>
+        <li><b>Worried about site access:</b> GMBrank asks for one website at a time, and only when you run a website audit.</li>
+        <li><b>Worried about privacy:</b> no analytics, no tracking, no ads; an account only if you choose GMBrank AI. Read the <a href="gmbrank-privacy-policy.html">privacy policy</a>.</li>
+      </ul>
+    </section>
+
+    <p class="foot">You can install GMBrank again from the store any time. GMBrank is not affiliated with Google.</p>
+  </main>
+  <script>
+    // The form stays hidden until FEEDBACK_URL is set (add ?preview to the address to see it before then),
+    // so nobody fills in a form that goes nowhere. For Supabase: FEEDBACK_URL is the table's REST address,
+    // e.g. https://<project>.supabase.co/rest/v1/uninstall_feedback, and FEEDBACK_KEY the project's
+    // publishable key, with a policy that only allows inserts. A row is { reasons, comment, version }.
+    (() => {
+      const FEEDBACK_URL = 'https://jcqcpbglyquhkdhlgvai.supabase.co/rest/v1/uninstall_feedback';
+      const FEEDBACK_KEY = 'sb_publishable_BXhY87AC2Djc8235LJUcmA_TeFJ7HA8';
+      const params = new URLSearchParams(location.search);
+      const form = document.getElementById('why');
+      if (!form || (!FEEDBACK_URL && !params.has('preview'))) return;
+      form.hidden = false;
+      const button = form.querySelector('button');
+      const status = form.querySelector('.status');
+      const comment = form.querySelector('textarea');
+      const reasons = () => [...form.querySelectorAll('input[name="reason"]:checked')].map((i) => i.value);
+      const update = () => { button.disabled = !reasons().length && !comment.value.trim(); };
+      form.addEventListener('input', update);
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!FEEDBACK_URL) { status.textContent = 'Preview only: feedback is not connected yet.'; return; }
+        const row = { reasons: reasons(), comment: comment.value.trim().slice(0, 1000), version: (params.get('v') || '').slice(0, 20) };
+        const fields = form.querySelectorAll('input, textarea, button');
+        fields.forEach((f) => { f.disabled = true; });
+        status.textContent = 'Sending…';
+        const headers = { 'Content-Type': 'application/json', Prefer: 'return=minimal' };
+        // Supabase publishable keys go in the apikey header only (they are not JWTs); an old anon key also as Bearer.
+        if (FEEDBACK_KEY) { headers.apikey = FEEDBACK_KEY; if (!FEEDBACK_KEY.startsWith('sb_')) headers.Authorization = `Bearer ${FEEDBACK_KEY}`; }
+        try {
+          const res = await fetch(FEEDBACK_URL, { method: 'POST', headers, body: JSON.stringify(row) });
+          if (!res.ok) throw new Error(String(res.status));
+          form.innerHTML = '<p class="thanks">Thank you. We read every answer.</p>';
+        } catch {
+          fields.forEach((f) => { f.disabled = false; });
+          update();
+          status.textContent = 'Could not send it. Please try again in a moment.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

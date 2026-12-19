@@ -6,14 +6,9 @@
   <title>GMBrank privacy policy</title>
   <style>
     :root {
-      --bg: #f8fafc; --surface: #ffffff; --fg: #0f172a; --muted: #475569; --line: #e2e8f0;
-      --brand: #0f766e; --brand-strong: #115e59; --on-brand: #ffffff;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0b1220; --surface: #111a2b; --fg: #e2e8f0; --muted: #a3b1c6; --line: #1f2b3e;
-        --brand: #14b8a6; --brand-strong: #2dd4bf; --on-brand: #042f2e;
-      }
+      color-scheme: light;
+      --bg: #f6f5f1; --surface: #fdfcf9; --fg: #1f2a2b; --muted: #566261; --line: #e2dfd6;
+      --brand: #0e6b64; --brand-strong: #0a5550; --on-brand: #ffffff;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--fg); background: var(--bg); }
@@ -40,7 +35,7 @@
 
     <section class="card">
       <h2>In short</h2>
-      <p>GMBrank works entirely in your browser. It does not collect, send, sell or share your personal data with its developer or anyone else. There is no account, no analytics, no tracking and no advertising.</p>
+      <p>GMBrank works in your browser. Your audits, histories and reports stay on your computer. It never sells or shares your data, and has no analytics, tracking or advertising. Only two optional features use GMBrank's own server: GMBrank AI (the free monthly AI drafts, if you sign in) and the feedback form shown when you remove GMBrank.</p>
     </section>
 
     <section class="card">
@@ -48,7 +43,9 @@
       <ul>
         <li><b>Google Maps pages you open</b> (on Google's own domains): the business listings and search results Google sends to your browser, and the review cards Maps shows when you run a review audit.</li>
         <li><b>A business's website</b>, only when you run a website audit or a full audit with the website check, and only after Chrome asks you for access to that site.</li>
-        <li><b>Google PageSpeed Insights</b>, only if you enter your own API key in Settings.</li>
+        <li><b>Google Search Console</b>, only if you connect your account in Settings. GMBrank's use of this data follows the Google API Services User Data Policy, including its Limited Use requirements: it is used only to show your website's searches in GMBrank, never sold, never used for advertising and never sent to GMBrank's server. Used to show search performance data (clicks, impressions, searches) for the listing's website. While connected, GMBrank fetches it when you open a listing that has a website, at most once a day per listing, and keeps it only in this browser for the AI writer and the full audit report. Your OAuth tokens are stored only in this browser; Disconnect cancels GMBrank's access at Google.</li>
+        <li><b>GMBrank AI</b>, only if you sign in with Google in Settings and click Generate in an AI tool. Signing in gives GMBrank's server your Google account's email address and a user ID; it never sees your Google password. The draft request (the same text and brief described in the next point) goes through GMBrank's server to Google's Gemini API, which writes the draft. GMBrank's server does not keep the request or the draft. It keeps only your account (email, user ID, plan) and how many drafts you used each month, to apply the monthly limit.</li>
+        <li><b>Google Gemini</b>, only if you enter your own Gemini API key in Settings and click Generate in an AI tool. The text in that form and the business brief shown above it are sent to Google's Gemini API to write the draft: the business's public Google Maps details (name, categories, services, area, review topics, recent posts), short sentences from its public Google reviews if you loaded them, the categories and services of nearby competitors if you looked them up, and the website's top Google searches and questions from Search Console if you connected it. You can untick any part of the brief first. Nothing is sent until you click.</li>
       </ul>
       <p>Requests GMBrank makes itself (deep scan, rank grid, keyword check, full audit) go from your browser to Google, the same way Maps loads results, and only when you start them.</p>
     </section>
@@ -59,14 +56,22 @@
         <li><b>On this computer only</b> (Chrome extension storage):
           <ul>
             <li>the listing data of the Maps tabs you use, cleared when you close Chrome</li>
+            <li>listings GMBrank loaded for you, kept for 6 hours so Google is not asked twice (at most 40)</li>
             <li>"my business"</li>
-            <li>your rank history and keyword-rank history</li>
-            <li>your last 20 full-audit reports</li>
-            <li>your settings, including your optional PageSpeed key</li>
+            <li>your rank history, keyword-rank history and change alerts, kept for 30 days</li>
+            <li>your last 20 full-audit reports, kept for 30 days</li>
+            <li>a count of recent requests to Google and whether its pages still read correctly, so GMBrank can slow down and warn you</li>
+            <li>your settings, including your optional Gemini key, Search Console sign-in tokens and the Search Console data GMBrank fetched</li>
           </ul>
         </li>
-        <li>Nothing is stored on any server. The developer cannot see any of it.</li>
-        <li>Files you export (JSON, CSV, HTML reports) are saved where you choose.</li>
+        <li><b>On GMBrank's server</b>, only if you use these features:
+          <ul>
+            <li>GMBrank AI: your account (email address, user ID, plan) and your number of drafts per month. Sign out in Settings ends the session; to delete the account, write to <a href="mailto:malikaliseo12@gmail.com">malikaliseo12@gmail.com</a>.</li>
+            <li>The optional feedback form after removing GMBrank: the reasons you tick, your comment and the GMBrank version, with no name, email or other identity.</li>
+          </ul>
+        </li>
+        <li>Everything else is stored only on your computer. The developer cannot see it.</li>
+        <li>Files you export (JSON, CSV, HTML reports, backups) are saved where you choose. A backup never contains your Gemini key or Search Console sign-in.</li>
       </ul>
     </section>
 
@@ -79,6 +84,8 @@
       <h2>Permissions</h2>
       <ul>
         <li><b>Google Maps pages</b>: to read listings and search results and to show the strip under each result.</li>
+        <li><b>Google Search results pages</b>: to show the GMBrank strip under the businesses Google lists, and the GMBrank tile under the "Your business on Google" panel shown to a profile's managers. GMBrank reads those businesses' public listing details, never your searches or browsing, and sends nothing anywhere except Google's own listing data requests when you click Load details.</li>
+        <li><b>Sign-in (identity)</b>: to open Google's own sign-in window when you connect Search Console or sign in to GMBrank AI. GMBrank never sees your Google password.</li>
         <li><b>Storage</b>: to keep your business, histories, reports and settings on this computer.</li>
         <li><b>Side panel</b>: to show the audit next to Maps.</li>
         <li><b>Optional website access</b>: asked for one website at a time, only when you run a website audit.</li>
@@ -87,7 +94,7 @@
 
     <section class="card">
       <h2>Removing your data</h2>
-      <p>Open the side panel, go to Settings and click <b>Clear saved data</b>. You can also uninstall GMBrank: Chrome then deletes everything it stored.</p>
+      <p>Open the side panel, go to Settings and click <b>Clear saved data</b>. It also signs you out of GMBrank AI. You can also uninstall GMBrank: Chrome then deletes everything it stored on your computer. Your GMBrank AI account on the server is deleted on request (see above).</p>
     </section>
 
     <section class="card">
