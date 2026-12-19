@@ -14,7 +14,8 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https://fonts.gstatic.com",
-      "connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://huggingface.co https://*.huggingface.co https://*.hf.co",
+      // GMBrank's goodbye page (public/gmbrank-goodbye.html) sends its optional feedback to GMBrank's Supabase project.
+      "connect-src 'self' data: blob: https://*.googleapis.com https://*.gstatic.com https://huggingface.co https://*.huggingface.co https://*.hf.co https://jcqcpbglyquhkdhlgvai.supabase.co",
       "worker-src 'self' blob:",
       "media-src 'self' blob:",
       "object-src 'none'",
